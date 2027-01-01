@@ -1,0 +1,72 @@
+/* Maintenance tab. Scoped to #page-maintenance. Uses the app palette and night tokens. */
+#page-maintenance { font-size: 16.5px; padding-bottom: 24px; }
+#page-maintenance .mtpart { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--stroke); }
+#page-maintenance .mtpart:last-child { border-bottom: 0; }
+#page-maintenance .mtpartname { flex: 1; min-width: 0; font-size: 15.5px; color: var(--muted); }
+#page-maintenance .mtpartno { flex: none; max-width: 52%; text-align: right; font-weight: 700; font-size: 15.5px; }
+#page-maintenance .mtseg {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px;
+  margin: 0 0 12px;
+}
+#page-maintenance .mtseg.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#page-maintenance .mtseg button {
+  min-width: 0; min-height: 44px; border: 0; border-radius: 999px; padding: 8px 2px;
+  font: inherit; font-size: 13.5px; font-weight: 700; background: var(--track); color: var(--ink); cursor: pointer;
+  white-space: nowrap;
+}
+#page-maintenance .mtseg button.on { background: var(--cc-navy, #1b4a62); color: #fff; }
+:root.night #page-maintenance .mtseg button.on { background: #5a2a20; color: #f2c2b2; }
+#page-maintenance .kv { font-size: 16px; padding: 9px 0; }
+#page-maintenance .kv .v { font-size: 17px; }
+#page-maintenance .mtrow {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+  padding: 12px 0; border-bottom: 1px solid var(--stroke);
+}
+#page-maintenance .mtrow:last-child { border-bottom: 0; }
+#page-maintenance .mtrow h3 { margin: 0; font-size: 17px; font-weight: 750; color: var(--ink); }
+#page-maintenance .mtmeta { font-size: 14.5px; color: var(--muted); margin-top: 3px; }
+#page-maintenance .mtbtn, #page-maintenance button.mtbtn {
+  min-height: 44px; min-width: 72px; border: 0; border-radius: 12px; padding: 8px 14px;
+  font: inherit; font-size: 16px; font-weight: 750; background: var(--cc-navy, #1b4a62); color: #fff; cursor: pointer;
+}
+:root.night #page-maintenance .mtbtn { background: #5a2a20; color: #f2c2b2; }
+#page-maintenance .mtbtn.ghost {
+  background: transparent; color: var(--cc-navy, #1b4a62); border: 1px solid var(--stroke);
+}
+:root.night #page-maintenance .mtbtn.ghost { color: #e9a08c; }
+#page-maintenance .mtbtn.wide { width: 100%; }
+#page-maintenance .mtpair { display: flex; gap: 8px; }
+#page-maintenance .mtpair .mtbtn { flex: 1; }
+#page-maintenance .mtsoon { color: var(--amber); font-weight: 750; }
+#page-maintenance .mtover { color: var(--red); font-weight: 750; }
+#page-maintenance .mtback {
+  display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 700;
+  color: var(--cc-navy, #1b4a62); background: none; border: 0; padding: 0; cursor: pointer;
+}
+#page-maintenance label.mtlab { display: block; font-size: 14.5px; color: var(--muted); margin: 10px 0 4px; }
+#page-maintenance input, #page-maintenance textarea, #page-maintenance select {
+  width: 100%; box-sizing: border-box; font: inherit; font-size: 17px; padding: 10px 12px;
+  border: 1px solid var(--stroke); border-radius: 10px; background: var(--card-solid); color: var(--ink);
+  min-height: 44px;
+}
+#page-maintenance textarea { min-height: 88px; }
+#page-maintenance .mtcheck {
+  display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 16.5px; font-weight: 650;
+}
+#page-maintenance .mtcheck input { width: 22px; height: 22px; min-height: 22px; }
+#page-maintenance .mtgear button {
+  width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--stroke);
+  padding: 12px 0; font: inherit; color: inherit; cursor: pointer; min-height: 44px;
+}
+#page-maintenance .mtbuy { color: #b5532f; font-weight: 800; }
+:root.night #page-maintenance .mtbuy { color: #ff6a4d; }
+#page-maintenance .mtphoto { max-width: 100%; border-radius: 10px; margin-top: 8px; }
+#page-maintenance .note { font-size: 14.5px; }
+#page-maintenance .pill { font-size: 13.5px; }
+#page-maintenance .mtcost { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+#page-maintenance .mtcost th, #page-maintenance .mtcost td { text-align: right; padding: 7px 4px; border-bottom: 1px solid var(--stroke); }
+#page-maintenance .mtcost th:first-child, #page-maintenance .mtcost td:first-child { text-align: left; }
+#page-maintenance .mtempty { font-size: 16px; color: var(--muted); padding: 6px 0 2px; }
+#page-maintenance .mtpartrow { padding: 8px 0; border-bottom: 1px solid var(--stroke); }
+#page-maintenance .mtpartrow .mtpartqty, #page-maintenance .mschpartqty { width: 88px; display: inline-block; margin-top: 6px; }
+#page-maintenance .mtdatehint { font-size: 14.5px; color: var(--muted); margin-top: 4px; }

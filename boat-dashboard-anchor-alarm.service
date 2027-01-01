@@ -1,0 +1,18 @@
+[Unit]
+Description=Boat dashboard anchor alarm watch (Pushover alerts; starts disarmed)
+After=network.target
+OnFailure=boat-dashboard-anchor-alarm-notify.service
+StartLimitIntervalSec=0
+
+[Service]
+EnvironmentFile=-%h/boat-dashboard-app/boat.env
+Type=notify
+NotifyAccess=main
+WatchdogSec=120
+WorkingDirectory=%h/boat-dashboard-app
+ExecStart=/usr/bin/python3 -u %h/boat-dashboard-app/anchor_alarm.py
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,59 @@
+# ---- Boat dashboard app: runtime state, generated output, secrets ----
+# Runtime state (JSON/JSONL, caches, QR SVGs, queues, credentials such as Blink/YT Music auth)
+state/
+# Generated HTML reports (regenerating them must never dirty git)
+static/reports/
+# PassageBot-owned weather front end (its deploys must never dirty the tree or conflict on pull)
+static/weather.js
+static/weather.css
+# Runtime data written by the app / other services
+anchor-alarm.json
+anchor-alarm.json.lock
+gen_history.json
+static/engine-hours.json
+static/engine-oil.json
+data/*
+# Local backups and stale copies kept on the Pi
+backups/
+stage_dummy/
+*.bak
+*.bak-*
+*.bak.*
+.*.none-*
+*.orig
+*~
+# Vendored third-party libs / virtualenvs / binaries (reinstallable, large)
+amvendor_libs/
+blink-venv/
+bin/
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+# Logs and append-only data
+*.log
+*.jsonl
+*.sqlite
+*.sqlite3
+*.db
+# Secrets / environment
+.env
+.env*
+*.pem
+*.key
+*_cred.json
+*token*
+# Temp / editor / OS
+*.tmp
+*.swp
+.DS_Store
+node_modules/
+
+# Local configuration and credentials
+config.json
+config.local.*
+boat.env
+.deploy-weather/
+.venv/
+venv/
+state/

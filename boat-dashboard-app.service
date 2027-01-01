@@ -1,0 +1,18 @@
+[Unit]
+Description=Boat dashboard display-only boat data web app (port 8088)
+After=network.target
+
+[Service]
+EnvironmentFile=-%h/boat-dashboard-app/boat.env
+Type=simple
+WorkingDirectory=%h/boat-dashboard-app
+ExecStart=/usr/bin/python3 -u %h/boat-dashboard-app/server.py
+Restart=on-failure
+RestartSec=5
+Nice=10
+MemoryMax=120M
+# Port is read from config.json or boat.env.
+Environment=PYTHONDONTWRITEBYTECODE=1
+
+[Install]
+WantedBy=default.target

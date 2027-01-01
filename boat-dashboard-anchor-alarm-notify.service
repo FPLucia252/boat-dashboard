@@ -1,0 +1,8 @@
+[Unit]
+Description=Boat dashboard anchor alarm watchdog failure alert
+
+[Service]
+EnvironmentFile=-%h/boat-dashboard-app/boat.env
+Type=oneshot
+WorkingDirectory=%h/boat-dashboard-app
+ExecStart=/usr/bin/python3 -u %h/boat-dashboard-app/anchor_alarm.py --notify-failure

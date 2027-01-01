@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boat dashboard</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Boat dashboard">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#071c33" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#04101d" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="stylesheet" href="/css/app.css?v=chain01">
+<link rel="stylesheet" href="/css/maintenance.css?v=maint05">
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div class="logo-slot">
+      <img id="logo" src="/static/logo.png" alt="Boat dashboard logo">
+      <div class="name" id="logo-fallback" style="display:none;font-size:20px;font-weight:700">Boat dashboard</div>
+    </div>
+    <div class="brand">
+      <div class="name" id="brand-name">Boat dashboard</div>
+      <div class="sub" id="updated">Loading…</div>
+    </div>
+    <div class="modewrap">
+      <button class="nightbtn" id="nightbtn" type="button">Night</button>
+      <button class="modepill" id="modepill" type="button" aria-haspopup="true"><span class="dot"></span><span id="modetext">…</span></button>
+      <div class="modesheet" id="modesheet">
+        <div class="hd">Show as</div>
+        <button type="button" data-mode="auto"><span>Auto</span><span class="tick"></span></button>
+        <button type="button" data-mode="underway"><span>Underway</span><span class="tick"></span></button>
+        <button type="button" data-mode="anchor"><span>At anchor</span><span class="tick"></span></button>
+        <button type="button" data-mode="dock"><span>At the dock</span><span class="tick"></span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="banner" id="banner"></div>
+
+  <section class="page" id="page-home"><div id="home"></div></section>
+  <section class="page" id="page-power"><div class="ptitle">Power</div><div id="power" class="detail-cols"></div></section>
+  <section class="page" id="page-anchor"><div class="ptitle">Anchor</div><div id="anchorp" class="detail-cols"></div></section>
+  <section class="page" id="page-weather"><div class="ptitle">Weather</div><div id="weather" class="detail-cols"></div></section>
+  <section class="page" id="page-polars"><div class="ptitle">Polars</div><div id="polarsp"></div></section>
+  <section class="page" id="page-fridge"><div class="ptitle">Refrigeration</div><div id="fridgep" class="detail-cols"></div></section>
+  <section class="page" id="page-water"><div class="ptitle">Water</div><div id="waterp"></div></section>
+  <section class="page" id="page-engines"><div class="ptitle">Engines</div><div id="enginesp"></div></section>
+  <section class="page" id="page-maintenance"><div class="ptitle">Maintenance</div><div id="maintenancep"></div></section>
+  <section class="page" id="page-starlink"><div class="ptitle">Starlink</div><div id="starlinkp"></div></section>
+  <section class="page" id="page-music"><div class="ptitle">Music</div><div id="musicp"></div><div id="boatplayer"></div></section>
+  <section class="page" id="page-cameras"><div class="ptitle">Cameras</div><div id="camerasp"></div></section>
+  <section class="page" id="page-reports"><div class="ptitle">Reports</div><div id="reportsp"></div><div id="logbookp"></div></section>
+
+</main>
+
+<nav class="tabs"><div class="row" id="tabrow"></div></nav>
+
+<link rel="stylesheet" href="/leaflet/leaflet.css">
+<link rel="stylesheet" href="/weather.css">
+<script src="/leaflet/leaflet.js"></script>
+<script src="/qr.js?v=20261215c"></script>
+<script src="/weather.js"></script>
+<script>
+/* Module loader (second optimization pass, Dec 22, 2026): the app code was one inline script wrapped in a
+   single strict-mode function, so its function declarations were hoisted across the whole script. It is now
+   split into js/ modules that share the global scope. Fetch them in order and run them as ONE classic script,
+   inside the same strict wrapper, so hoisting and initialization order stay exactly as before. */
+(function () {
+  var MODS = ['/js/core.js?v=rode01', '/js/home-charts.js?v=gust01', '/js/water.js?v=a410bc2dcd', '/js/home.js?v=827ffab3ff', '/js/power.js?v=71ba9025c9', '/js/owner.js?v=alrtlim01', '/js/anchor.js?v=chain01', '/js/power-detail.js?v=4d17cd3f03', '/js/refrigeration.js?v=0ba0c03e71', '/js/engines.js?v=c6392884ad', '/js/water-history.js?v=fd5a6c62a4', '/js/polars.js?v=db64cdb647', '/js/info-panels.js?v=chain01', '/js/starlink.js?v=2fe3179b63', '/js/music.js?v=8acfe4b3fa', '/js/reports.js?v=alrtlogbk01', '/js/alerts-logbook.js?v=alrtlogbk01', '/js/cameras.js?v=5b4eca87c5', '/js/player.js?v=606f8658cc', '/js/maintenance.js?v=maint07'];
+  var code = "(function () {\n'use strict';\n";
+  for (var i = 0; i < MODS.length; i++) {
+    var x = new XMLHttpRequest();
+    x.open('GET', MODS[i], false);
+    x.send(null);
+    if (x.status !== 200) { console.error('Module failed to load: ' + MODS[i] + ' (' + x.status + ')'); }
+    code += x.responseText + '\n';
+  }
+  code += "\n})();\n//# sourceURL=/js/boat-dashboard-modules.js";
+  var s = document.createElement('script');
+  s.text = code;
+  document.body.appendChild(s);
+  document.body.removeChild(s);
+})();
+</script>
+
+<!-- review variants (non-live): only with ?rv=<group>-<letter>; never changes the default view -->
+<link rel="stylesheet" id="rvstyle" href="/css/app-late.css?v=rode01">
+<script src="/js/review-variants.js?v=f648ee0676"></script>
+<script src="/js/chart-tweaks.js?v=ed903e29e1"></script>
+<script>
+(function () {
+  var cfg = window.BOAT_CONFIG || {BOAT_NAME:'Boat dashboard',BOAT_DEFAULT_LAT:12,BOAT_DEFAULT_LON:120};
+  window.BOAT_CONFIG = cfg;
+  if (cfg.BOAT_NAME === 'Boat dashboard') return;
+  function change(v) {
+    return v.replace(/BOAT DASHBOARD/g, cfg.BOAT_NAME.toUpperCase()).replace(/Boat dashboard/g, cfg.BOAT_NAME);
+  }
+  function apply(n) {
+    if (n.nodeType === 3) {
+      var v = change(n.nodeValue || '');
+      if (v !== n.nodeValue) n.nodeValue = v;
+    } else if (n.nodeType === 1 && n.tagName !== 'SCRIPT' && n.tagName !== 'STYLE') {
+      ['title','alt','aria-label','placeholder'].forEach(function (a) {
+        var v = n.getAttribute(a);
+        if (v && change(v) !== v) n.setAttribute(a, change(v));
+      });
+      var w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT), items = [];
+      while (w.nextNode()) items.push(w.currentNode);
+      items.forEach(function (x) {
+        if (x.parentNode && x.parentNode.tagName !== 'SCRIPT' && x.parentNode.tagName !== 'STYLE') apply(x);
+      });
+    }
+  }
+  apply(document.body);
+  new MutationObserver(function (ms) {
+    ms.forEach(function (m) {
+      if (m.type === 'characterData') apply(m.target);
+      else m.addedNodes.forEach(apply);
+    });
+  }).observe(document.body, {childList:true, subtree:true, characterData:true});
+})();
+<\/script>
+</body>
+</html>

@@ -1,0 +1,1291 @@
+/* Boat dashboard app - css/app-late.css: later style additions (was <style id="rvstyle"> after the main script; kept after weather.css in cascade order). Split from static/index.html (Dec 22, 2026). */
+  /* E2 compressor duty badge (conditions card) */
+  .card.frbadge .ch { align-items: flex-start; }
+  .card.frbadge .ch h2 { flex: 1 1 auto; padding-top: 4px; }
+  .dutyb { position: relative; display: inline-block; margin: 0 0 0 auto; flex: 0 0 auto; background: #e8f3ed; border: 1.6px solid #2d8a5e; border-radius: 8px;
+           padding: 8px 12px 7px 16px; min-width: 150px; }
+  .dutyb::before { content: ''; position: absolute; left: 2px; top: 3px; bottom: 3px; width: 6px; border-radius: 3px; background: #2d8a5e; }
+  .dutyb.amber { background: #fbf1dc; border-color: #c98a1b; } .dutyb.amber::before { background: #c98a1b; }
+  .dutyb.red { background: #f8e9e3; border-color: #b5532f; } .dutyb.red::before { background: #b5532f; }
+  .dutyb .dl1 { font-weight: 700; font-size: 13px; color: var(--cc-ink); }
+  .dutyb .dl2 { font-size: 12px; color: var(--cc-muted); }
+  .dutyb .dl3 { font-weight: 700; font-size: 12px; color: #2d8a5e; }
+  .dutyb.amber .dl3 { color: #c98a1b; } .dutyb.red .dl3 { color: #b5532f; }
+  .dutyb .dkey { display: flex; gap: 9px; justify-content: center; margin-top: 3px; font-size: 9px; color: var(--cc-muted); }
+  .dutyb .dkey i { display: inline-block; width: 8px; height: 8px; margin-right: 3px; vertical-align: -1px; }
+  .dutyb.unavail { background: transparent; border-color: var(--cc-grid); }
+  .frduty { margin-top: 8px; }
+  .frduty .dutyb { margin: 0; }
+  #fridgep::after { content: ''; display: block; clear: both; }
+  :root.night .dutyb { background: #1a0a08; }
+  @media (prefers-color-scheme: dark) { .dutyb { background: #122433; } .dutyb .dl1 { color: var(--cc-ink); } }
+
+  /* anchor readout: distance and bearing only */
+  .avread.avtwo { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .avread.avtwo .avbig { border: 1px solid var(--cc-grid); border-radius: 10px; padding: 8px 12px 9px; }
+  .avread.avtwo .avbig .val { margin-top: 2px; }
+  .avlegend.avlegmin { flex-direction: row; flex-wrap: wrap; gap: 3px 14px; }
+  .avlegend.avlegmin > span { display: inline-flex; align-items: center; gap: 5px; }
+
+  /* owner dialogs */
+  .aldlgwrap { position: fixed; inset: 0; background: rgba(27,74,98,.35); z-index: 3000; display: flex; align-items: flex-start; justify-content: center; padding: 70px 14px 14px; overflow: auto; }
+  .aldlg { width: 100%; max-width: 380px; background: var(--card-solid); }
+  .aldlglab { display: flex; align-items: center; gap: 8px; margin: 8px 0; color: var(--cc-ink); font-size: 14px; }
+  .aldlglab input { width: 90px; font: inherit; font-size: 18px; padding: 6px 8px; border: 1px solid var(--cc-grid); border-radius: 8px; background: #fff; color: var(--cc-navy); }
+  .aldlgbtns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+  .albtn[disabled] { opacity: .45; }
+  .aldlgmap { width: 100%; height: auto; display: block; margin-top: 6px; }
+  /* two-by-two grid; buttons equal width, one line, aligned */
+  .devgrid .devcard { display:flex; flex-direction:column; }
+  .devgrid .devcard > .devbtn { margin-top:0; }
+  /* AT-210: buttons fill the tile width, taller, text scales with the tile; same size on all four, one line */
+  .devgrid .devbtn { container-type:inline-size; }
+  .devgrid .devbtn button { width:100%; max-width:none; margin:0; display:block; white-space:nowrap; padding:0 6px; min-height:76px; font-size:17px; font-size:clamp(15px, 17cqi, 30px); overflow:hidden; }
+  .devgrid .ch h2 { font-size:12px; letter-spacing:.6px; white-space:nowrap; }
+  /* Auto refine / Manual position: large tap targets, lit Auto refine, readable status */
+  .almodebar { display:flex; flex-direction:column; align-items:center; gap:6px; margin:8px 0 6px; }
+  .almodeseg { background:var(--card-solid); border:1px solid var(--line, rgba(0,0,0,.12)); box-shadow:0 1px 4px rgba(0,0,0,.18); }
+  .almodeseg button { font-size:15px; padding:8px 14px; min-height:44px; white-space:nowrap; display:inline-flex; align-items:center; gap:6px; }
+  .almodeseg button.alit { background:var(--cc-teal); color:#fff; }
+  .almodeseg button.alit.sel { background:var(--cc-teal); color:#fff; }
+  .almodeseg .aldot.autoon { width:10px; height:10px; border-radius:50%; background:#d8ffe8; box-shadow:0 0 0 2px rgba(255,255,255,.55); display:inline-block; }
+  .almodestatus { font-size:14px; font-weight:650; color:var(--cc-ink); text-align:center; line-height:1.3; padding:0 8px; }
+  :root.night .almodeseg button.alit, :root.night .almodeseg button.alit.sel { background:#8a3a2c; color:#f2c2b2; }
+  :root.night .almodestatus { color:var(--ink); }
+  /* Chart | Traffic toggle, bottom centre of the Anchor map, above the attribution strip */
+  .almap { position: relative; }
+  .altrafficseg { position:absolute; left:50%; transform:translateX(-50%); bottom:24px; z-index:800; background:var(--card-solid); border:1px solid var(--line, rgba(0,0,0,.12)); box-shadow:0 1px 4px rgba(0,0,0,.18); }
+  .altrafficseg button { font-size:11.5px; padding:4px 10px; min-height:26px; }
+  /* Boat dashboard track window 6 h | 24 h | All, top centre of the Anchor map (clear of the scale bar, wind box, Chart | Traffic and Anchored boats information) */
+  .altrackseg { position:absolute; left:50%; transform:translateX(-50%); top:8px; z-index:800; background:var(--card-solid); border:1px solid var(--line, rgba(0,0,0,.12)); box-shadow:0 1px 4px rgba(0,0,0,.18); }
+  .altrackseg button { font-size:11.5px; padding:4px 9px; min-height:26px; min-width:38px; white-space:nowrap; }
+  /* Chart | Satellite, same segmented style, top right under the wind box */
+  .albaseseg { position:absolute; right:8px; top:84px; z-index:800; background:var(--card-solid); border:1px solid var(--line, rgba(0,0,0,.12)); box-shadow:0 1px 4px rgba(0,0,0,.18); }
+  .albaseseg button { font-size:11.5px; padding:4px 9px; min-height:26px; white-space:nowrap; }
+  /* Night mode: dim the imagery a little (no inversion) so the tracks, rings and anchor dots stay readable */
+  :root.night #almap.alsat .leaflet-tile-pane { filter: brightness(0.72) saturate(0.85); }
+  /* Fix 15/16: AIS hit area, AIS list button, AIS detail/list panels */
+  .alaishit .aishitbox { position:absolute; left:0; top:0; display:block; background:transparent; }
+  .aislistbtn { position:absolute; right:8px; bottom:24px; z-index:800; font:inherit; font-size:11.5px; font-weight:650; color:var(--ink); background:var(--card-solid); border:1px solid var(--line, rgba(0,0,0,.12)); border-radius:9px; padding:4px 10px; min-height:28px; box-shadow:0 1px 4px rgba(0,0,0,.18); }
+  .aisdot { display:inline-block; width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent; border-bottom:11px solid var(--av-ais); margin:0 8px 0 2px; }
+  .aisdetail { padding:4px 2px 8px; }
+  .aiskv { display:flex; justify-content:space-between; gap:12px; padding:8px 4px; border-bottom:1px solid var(--line, rgba(0,0,0,.08)); font-size:14px; }
+  .aiskv span { color:var(--muted); }
+  .aislist { display:flex; flex-direction:column; gap:6px; padding:4px 0 8px; }
+  /* Anchored boats information button + sheet */
+  .nbinfobtn { position:absolute; right:8px; bottom:58px; z-index:800; font:inherit; font-size:11.5px; font-weight:650; color:var(--ink); background:var(--card-solid); border:1px solid var(--line, rgba(0,0,0,.12)); border-radius:9px; padding:4px 10px; min-height:28px; box-shadow:0 1px 4px rgba(0,0,0,.18); }
+  .nbinfosheet { max-width:720px; }
+  .nbinfosub { margin:0 0 6px; }
+  .nbtblwrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .nbtbl { width:100%; border-collapse:collapse; font-size:13px; }
+  .nbtbl th { text-align:left; font-size:11.5px; font-weight:650; color:var(--muted); padding:6px 6px; border-bottom:1px solid var(--line, rgba(0,0,0,.12)); white-space:nowrap; }
+  .nbtbl td { padding:7px 6px; border-bottom:1px solid var(--line, rgba(0,0,0,.08)); vertical-align:top; white-space:nowrap; }
+  .nbtbl .r { text-align:right; }
+  .nbtbl .nbn { font-weight:700; }
+  .nbtbl .nbtri { width:14px; padding-right:0; }
+  .alais span.nbcol { text-shadow:0 0 2px #fff, 0 0 3px #fff; }
+  .nbtbl td.nbnote { white-space:normal; font-size:11.5px; color:var(--muted); min-width:150px; }
+  .nbtbl tr[data-nbidx] { cursor:pointer; }
+  .nbfoot { font-size:11px; line-height:1.45; margin-top:8px; }
+  .aislistrow { appearance:none; -webkit-appearance:none; text-align:left; font:inherit; color:var(--ink); background:var(--track); border:0; border-radius:10px; padding:8px 10px; display:grid; grid-template-columns:1fr auto; gap:2px 8px; }
+  .aislistname { font-weight:700; font-size:14px; }
+  .aislistmmsi { font-size:11px; color:var(--muted); text-align:right; }
+  .aislistmeta { grid-column:1 / -1; font-size:12px; color:var(--muted); }
+  /* larger Anchor left-column tiles */
+  .avstack .avbig { padding:5px 8px; gap:5px; }
+  .avstack .avbig .lab { font-size:13.5px; letter-spacing:.2px; }
+  .avstack .avbig .val { font-size:25px; }
+  .avstack .avbig .val .u { font-size:13px; }
+  @media (max-width: 420px) { .avstack .avbig { padding:5px 6px; gap:4px; } .avstack .avbig .lab { font-size:13px; letter-spacing:0; } .avstack .avbig .val { font-size:24px; } .avstack .avbig .val .u { font-size:12px; } }
+  /* Low/High line on the refrigeration device tiles */
+  .frcompact .frlohi { display:flex; flex-wrap:wrap; justify-content:center; gap:0 6px; margin-top:3px; font-size:11px; color:var(--cc-muted); line-height:1.3; }
+  .frcompact .frlohi b { font-weight:700; color:var(--cc-ink); font-variant-numeric:tabular-nums; }
+  .swatch.rusttrace { border-top:1.5px solid var(--cc-rust); height:2px; }
+  .swatch.aisl { border-top:1.2px solid var(--av-ais); opacity:.7; height:2px; }
+  .frspansel { display:flex; width:max-content; max-width:100%; margin:0 0 8px auto; }
+  .frspansel button { min-width:44px; }
+  /* Fix 25: anchor-watch marks */
+  .aisanch { fill: var(--cc-navy, #1b4a62); font-weight: 700; }
+  .aisanch.likely { fill: none; stroke: var(--cc-navy, #1b4a62); stroke-width: .6px; opacity: .75; }
+  .aisanch.lg { display:inline-block; font-size: 11px; margin-right: 4px; color: var(--cc-navy, #1b4a62); vertical-align: middle; }
+  .aisanch.lg.likely { color: transparent; -webkit-text-stroke: .6px var(--cc-navy, #1b4a62); opacity: .8; }
+  /* Fix 26: wind box and drag-sector flag */
+  .alwindbox { position:absolute; right:8px; top:8px; z-index:800; min-width:64px; padding:4px 7px 5px; border-radius:8px; background:var(--card-solid); border:1px solid var(--line, rgba(0,0,0,.12)); box-shadow:0 1px 4px rgba(0,0,0,.18); color:var(--ink); text-align:center; pointer-events:none; }
+  .alwindbox .alwindhd { font-size:9.5px; font-weight:650; letter-spacing:.3px; opacity:.75; }
+  .alwindbox .alwindrow { display:flex; align-items:center; justify-content:center; gap:3px; }
+  .alwindbox .alwindval { font-size:14px; font-weight:750; }
+  .alwindbox .alwindspd { font-size:12px; font-weight:650; }
+  .aisdrag { color:#b0226f; font-weight:700; }
+  html.night .aisdrag, body.night .aisdrag { color:#e0609f; }
+  /* Dec 15, 2026 ~8:55 PM: Power top-row labels wrap at word boundaries, no clipping at 390 px (label right of value) */
+  .pwhead.pwcompact .pwtile .ch { flex: 1 1 auto; min-width: min-content; }
+  .pwhead.pwcompact .pwtile .ch h2 { flex: 1 1 auto; min-width: min-content; overflow-wrap: normal; word-break: normal; hyphens: none; }
+  @media (max-width: 480px) {
+    .pwhead.pwcompact { grid-template-columns: minmax(0, 0.66fr) minmax(0, 1.08fr) minmax(0, 1.0fr) minmax(0, 1.26fr); gap: 3px; }
+    .pwhead.pwcompact .pwtile { padding: 5px 1px 5px 2px; gap: 2px; }
+    .pwhead.pwcompact .pwtile .ch h2 { font-size: 8.5px; letter-spacing: 0; }
+  }
+  /* Home Water/Fuel split */
+  .wfsplit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .wfsplit .gauge-sm { gap: 8px; min-width: 0; }
+  .wfsplit .gauge-sm svg { width: 56px; height: 56px; }
+  .wfsplit + .asof, .wfsplit ~ .asof { margin-top: 4px; }
+  .dieselfuel { margin-top: 12px; }
+  .gencardeng { margin-top: 12px; }
+  /* Home equipment warnings beside their equipment */
+  .attn.eqwarn { margin: 6px 0 0; }
+  .attn.eqwarn span { display: inline-block; border-radius: 12px; }
+  /* Home House battery card uses the Power top-row tiles */
+  .homebatt .pwhead.pwcompact { margin-bottom: 0; }
+  /* Electrical card, two columns */
+  .elecols { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 10px; align-items: stretch; }
+  .homebatt .pwhead.pwcompact.elestack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; margin-bottom: 0; }
+  /* Home Electrical one row per tile: value, label to its right on the same row, label at the bottom of the row (not centered, not stacked under the value). */
+  .homebatt .pwhead.pwcompact.elestack > .pwtile { flex-direction: row-reverse; align-items: flex-end; justify-content: flex-end; gap: 5px; }
+  .homebatt .pwhead.pwcompact.elestack > .pwtile .ch { width: auto; flex: 0 1 auto; }
+  .elesolar { border: 1px solid var(--stroke); border-radius: 14px; padding: 6px 9px; min-width: 0; }
+  .elesolar .elehd { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); margin-bottom: 2px; }
+  .elesolar .kv { padding: 5px 0; font-size: 13.5px; gap: 6px; }
+  .elesolar .kv:last-child { border-bottom: 0; }
+  .elesolar .kv .k, .elesolar .kv .v { white-space: nowrap; }
+  /* Home wind readout, three equal columns plus compass at the right */
+  .wread.whome { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 6px; align-items: center; }
+  .wread.whome .wcol { min-width: 0; }
+  .wread.whome .wcol .val.big { font-size: 28px; }
+  .wread.whome .wcompass { align-self: stretch; display: flex; align-items: center; justify-content: flex-end; }
+  .wread.whome .wcompass svg { height: 100%; width: auto; max-height: 110px; aspect-ratio: 1 / 1; }
+  @media (max-width: 420px) { .wread.whome .wcol .val.big { font-size: 24px; } .wread.whome .wcol .lab { font-size: 11.5px; } }
+  /* anchor light status line */
+  .alight { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 8px; }
+  .alight .alightnext { margin-top: 0; }
+  .alightwarn { color: var(--cc-rust); opacity: 1; font-weight: 650; }
+  /* conditions-card style Barometer and Air temperature tiles */
+  .ccpair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .ccpair > .card { margin-bottom: 0; min-width: 0; }
+  .cctile .cctname { font-size: 11px; font-weight: 700; letter-spacing: .6px; color: var(--cc-muted); }
+  .cctile .cctbig { display: flex; align-items: baseline; gap: 5px; margin-top: 2px; }
+  .cctile .cctnum { font-size: 34px; font-weight: 800; line-height: 1.05; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+  .cctile .cctunit { font-size: 12px; color: var(--cc-muted); }
+  .cctile .ccttrend { font-size: 11.5px; margin-top: 2px; min-height: 1.2em; }
+  .cctile .ccenv { width: 100%; height: auto; display: block; margin-top: 4px; }
+  /* Barometer trend window button */
+  .cctile .bwhead { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .cctile .bwbtn { appearance: none; -webkit-appearance: none; font: inherit; font-size: 11px; font-weight: 700; letter-spacing: .2px; color: var(--cc-navy); background: transparent; border: 1px solid var(--cc-grid); border-radius: 999px; padding: 1px 8px; line-height: 1.5; cursor: pointer; flex: none; }
+  :root.night .cctile .cctnum[style*="9a7a30"] { color: #d99a68 !important; }
+  .aissortseg { display:inline-flex; margin:2px 0 8px; }
+  .aissortseg button { font-size:12px; padding:4px 12px; min-height:28px; }
+  .aisnbnote { margin-top:6px; }
+  /* Refrigeration tiles = temperature, thermostat/dial, duty block; duty blocks bottom-aligned across the three tiles */
+  #fridgep .frrow > .card.frcompact .frbody { flex: 1 1 auto; align-self: stretch; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; row-gap: 6px; column-gap: 10px; }
+  #fridgep .frrow > .card.frcompact .frbody .frtemp { grid-column: 1; grid-row: 1; justify-self: start; margin-top: 2px; }
+  #fridgep .frrow > .card.frcompact .frbody .frthermo, #fridgep .frrow > .card.frcompact .frbody .fzknob { grid-column: 1; grid-row: 2; align-self: end; justify-self: start; }
+  #fridgep .frrow > .card.frcompact .frbody .frdutyc { grid-column: 2; grid-row: 1 / span 2; align-self: end; justify-self: end; margin-top: 0; }
+  @media (max-width: 1199px) {
+    #fridgep .frrow > .card.frcompact .frbody { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; align-content: start; }
+    #fridgep .frrow > .card.frcompact .frbody .frtemp { grid-column: 1; grid-row: 1; justify-self: center; }
+    #fridgep .frrow > .card.frcompact .frbody .frthermo, #fridgep .frrow > .card.frcompact .frbody .fzknob { grid-column: 1; grid-row: 2; justify-self: center; align-items: center; }
+    #fridgep .frrow > .card.frcompact .frbody .frdutyc { grid-column: 1; grid-row: 3; align-self: end; justify-self: end; margin-top: 2px; }
+  }
+  /* High / Low marks on the refrigeration charts: warm high, cool low, short tick + dot + H/L label */
+  :root { --frhi: #d9480f; --frlo: #1f6fd1; }
+  @media (prefers-color-scheme: dark) { :root { --frhi: #ff8a50; --frlo: #6cb2ff; } }
+  :root.night { --frhi: #ffb38a; --frlo: #c9604a; }
+  .frhltk { position: absolute; width: 18px; height: 0; border-top: 2.5px solid var(--frlo); transform: translate(-50%, -50%); pointer-events: none; border-radius: 2px; }
+  .frhltk.hi { border-top-color: var(--frhi); }
+  .frhldot { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: var(--frlo); border: 1.5px solid var(--cc-panel, #fff); transform: translate(-50%, -50%); box-sizing: content-box; pointer-events: none; }
+  .frhldot.hi { background: var(--frhi); }
+  .frhllab { position: absolute; font-size: 10px; font-weight: 700; white-space: nowrap; pointer-events: none; line-height: 1; color: var(--frlo); font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 3px var(--cc-panel, #fff), 0 0 3px var(--cc-panel, #fff), 0 0 2px var(--cc-panel, #fff); }
+  .frhllab.hi { color: var(--frhi); }
+  .frhllab i { font-style: normal; font-weight: 900; font-size: 10.5px; }
+  /* larger duty cycle, usual and status text on the refrigeration tiles (10.5/11 px -> 13 px; 12 px on phones under 390 wide, 11 px under 360, 10.5 px under 330 so the freezer label stays on one line) */
+  #fridgep .frrow .frdutyc .frdm, #fridgep .frrow .frdutyc .frdu, #fridgep .frrow .frdutyc .frds { font-size: 13px; line-height: 1.25; }
+  @media (max-width: 759px) {
+    #fridgep .frrow { gap: 6px; }
+    #fridgep .frrow > .card.frcompact { padding-left: 2px; padding-right: 2px; }
+    #fridgep .frrow > .card.frcompact .frbody .frdutyc { padding-right: 3px; max-width: 100%; }
+    #fridgep .frrow .frdutyc .frdm, #fridgep .frrow .frdutyc .frdu { white-space: nowrap; }
+  }
+  @media (max-width: 389px) {
+    #fridgep .frrow .frdutyc .frdm, #fridgep .frrow .frdutyc .frdu, #fridgep .frrow .frdutyc .frds { font-size: 12px; }
+  }
+  @media (max-width: 359px) {
+    #fridgep .frrow .frdutyc .frdm, #fridgep .frrow .frdutyc .frdu, #fridgep .frrow .frdutyc .frds { font-size: 11px; }
+  }
+  @media (max-width: 329px) {
+    #fridgep .frrow .frdutyc .frdm, #fridgep .frrow .frdutyc .frdu, #fridgep .frrow .frdutyc .frds { font-size: 10.5px; }
+  }
+  /* larger H/L labels on the refrigeration charts (10 px -> 13 px, H/L letter 10.5 -> 14 px) */
+  .frhllab { font-size: 13px; }
+  .frhllab i { font-size: 14px; }
+
+  /* Power top summary row about half the height of the device-card row beneath it */
+  #power > .pwhead.pwcompact > .pwtile { min-height: 86px; }
+
+  /* Power summary labels at the bottom of their tiles, larger text to use the taller tile */
+  #power > .pwhead.pwcompact > .pwtile { flex-direction: column-reverse; align-items: flex-start; justify-content: space-between; padding: 8px 12px 7px; }
+  #power > .pwhead.pwcompact > .pwtile .ch { width: 100%; }
+  #power > .pwhead.pwcompact > .pwtile .ch h2 { font-size: 16px; letter-spacing: .6px; white-space: nowrap; line-height: 1.15; }
+  #power > .pwhead.pwcompact > .pwtile .pwbig { font-size: 36px; letter-spacing: -1px; }
+  #power > .pwhead.pwcompact > .pwtile .pwbig .u { font-size: 18px; }
+  @media (max-width: 480px) {
+    #power > .pwhead.pwcompact { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.35fr); }
+    #power > .pwhead.pwcompact > .pwtile { padding: 6px 5px 5px; }
+    #power > .pwhead.pwcompact > .pwtile .ch h2 { font-size: 10.5px; letter-spacing: .2px; white-space: normal; line-height: 1.1; }
+    #power > .pwhead.pwcompact > .pwtile .pwbig { font-size: 21px; letter-spacing: -.5px; }
+    #power > .pwhead.pwcompact > .pwtile .pwbig .u { font-size: 11px; }
+  }
+
+  /* duty cycle, usual and status text as large as the tile space allows on wider screens.
+     Side-by-side tiles (1200 px and wider): 13 px -> 22 px. Stacked tiles on tablets (760-1199 px): 13 px -> 26 px. Phones unchanged. */
+  @media (min-width: 1200px) {
+    #fridgep .frrow .frdutyc .frdm, #fridgep .frrow .frdutyc .frdu, #fridgep .frrow .frdutyc .frds { font-size: 22px; line-height: 1.25; }
+    #fridgep .frrow .frdutyc { gap: 2px; }
+  }
+  @media (min-width: 760px) and (max-width: 1199px) {
+    #fridgep .frrow .frdutyc .frdm, #fridgep .frrow .frdutyc .frdu, #fridgep .frrow .frdutyc .frds { font-size: 26px; line-height: 1.25; }
+    #fridgep .frrow .frdutyc { gap: 2px; }
+  }
+  /* AT-211 (the owner, Dec 16 9:45 AM / 10:09 AM): phones under 760 px: larger duty-cycle text and chart H/L labels.
+     "Duty cycle" goes on its own line above the percentage so the text can grow without wrapping on the narrow freezer tiles.
+     390-759 px: 13 -> 18 px (percentage 23 px). Under 390 px: 16 px (percentage 20 px), under 345 px: 14 px (percentage 18 px). H/L 13 -> 17 px, letter 14 -> 18 px. */
+  @media (max-width: 759px) {
+    #fridgep .frrow > .card.frcompact .frbody .frdutyc { width: 100%; box-sizing: border-box; }
+    #fridgep .frrow .frdutyc .frdm { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.15; }
+    #fridgep .frrow .frdutyc .frdm .frdl, #fridgep .frrow .frdutyc .frdm b { display: block; }
+    #fridgep .frrow .frdutyc .frdm, #fridgep .frrow .frdutyc .frdu, #fridgep .frrow .frdutyc .frds { font-size: 18px; line-height: 1.2; }
+    #fridgep .frrow .frdutyc .frdm b { font-size: 23px; line-height: 1.1; }
+    #fridgep .frhllab { font-size: 17px; }
+    #fridgep .frhllab i { font-size: 18px; }
+  }
+  @media (max-width: 389px) {
+    #fridgep .frrow .frdutyc .frdm, #fridgep .frrow .frdutyc .frdu, #fridgep .frrow .frdutyc .frds { font-size: 16px; }
+    #fridgep .frrow .frdutyc .frdm b { font-size: 20px; }
+  }
+  @media (max-width: 344px) {
+    #fridgep .frrow .frdutyc .frdm, #fridgep .frrow .frdutyc .frdu, #fridgep .frrow .frdutyc .frds { font-size: 14px; }
+    #fridgep .frrow .frdutyc .frdm b { font-size: 18px; }
+  }
+
+  /* Power summary row one line per tile like Home Electrical: value, label to its right, label at the bottom of the row. */
+  #power > .pwhead.pwcompact > .pwtile { flex-direction: row-reverse; align-items: flex-end; justify-content: flex-end; min-height: 0; gap: 5px; padding: 7px 10px; }
+  #power > .pwhead.pwcompact > .pwtile .ch { width: auto; flex: 0 1 auto; min-width: 0; }
+  #power > .pwhead.pwcompact > .pwtile .ch h2 { font-size: 12px; letter-spacing: .4px; white-space: nowrap; line-height: 1.15; padding-bottom: 2px; }
+  #power > .pwhead.pwcompact > .pwtile .pwbig { font-size: 28px; letter-spacing: -.5px; }
+  #power > .pwhead.pwcompact > .pwtile .pwbig .u { font-size: 14px; }
+  @media (max-width: 480px) {
+    #power > .pwhead.pwcompact { grid-template-columns: minmax(0, 0.56fr) minmax(0, 1.02fr) minmax(0, 0.84fr) minmax(0, 1.36fr); gap: 3px; }
+    #power > .pwhead.pwcompact > .pwtile { padding: 5px 2px; gap: 2px; }
+    #power > .pwhead.pwcompact > .pwtile .ch h2 { font-size: 8px; letter-spacing: 0; white-space: nowrap; padding-bottom: 1px; }
+    #power > .pwhead.pwcompact > .pwtile .pwbig { font-size: 14px; letter-spacing: -.3px; }
+    #power > .pwhead.pwcompact > .pwtile .pwbig .u { font-size: 9px; }
+  }
+  /* device cards shrink to title + button; an empty stage line takes no space, a real stage still shows. */
+  .devgrid .devstage:empty { display: none; }
+
+  /* Home Air temperature header, three big values in one row. */
+  .cctile .cctbig.air3 { display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; flex-wrap: nowrap; }
+  .cctile .air3 .airv { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+  .cctile .air3 .airpct { font-size: .6em; font-weight: 700; margin-left: 1px; }
+  .cctile .air3 .cctunit { white-space: nowrap; }
+  /* Barometer 3 h trend on the value row, right-aligned. */
+  .cctile .cctbig.bwval { flex-wrap: nowrap; }
+  .cctile .cctbig.bwval .bwtrend { margin: 0 0 0 auto; text-align: right; line-height: 1.15; align-self: flex-end; padding-bottom: 3px; }
+  /* Home Refrigeration labels inline, right of the value, bottom-aligned. */
+  #home .temps3 > div { display: flex; flex-direction: row-reverse; align-items: flex-end; justify-content: flex-end; gap: 5px; min-width: 0; }
+  #home .temps3 .lab { min-height: 0; white-space: nowrap; line-height: 1.15; padding-bottom: 3px; flex: 0 0 auto; }
+  #home .temps3 .val { flex: 0 0 auto; }
+  /* Home Water and fuel, gallons on the label line. */
+  #home .wfsplit .wflab { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+  #home .wfsplit .wfgal { font-size: 12px; color: var(--muted); }
+
+  /* phone sizing */
+  @media (max-width: 520px) {
+    .cctile .air3 .cctnum { font-size: 21px; letter-spacing: -.5px; }
+    .cctile .air3 .cctunit { font-size: 9.5px; }
+    .cctile .cctbig.air3 { gap: 3px; justify-content: space-between; }
+    .cctile .cctbig.bwval .bwtrend { font-size: 9.5px; }
+  }
+  #home .temps3 { gap: 6px; grid-template-columns: minmax(0, 0.86fr) minmax(0, 0.95fr) minmax(0, 1.19fr); }
+  #home .temps3 .val.md { font-size: 44px; }
+  #home .temps3 .val .u { font-size: 20px; }
+  @media (max-width: 900px) { #home .temps3 .val.md { font-size: 38px; } #home .temps3 .val .u { font-size: 17px; } }
+  @media (max-width: 520px) {
+    #home .temps3 { gap: 4px; }
+    #home .temps3 > div { gap: 3px; }
+    #home .temps3 .lab { font-size: 11px; padding-bottom: 2px; }
+    #home .temps3 .val.md { font-size: 19px; }
+    #home .temps3 .val .u { font-size: 10px; }
+  }
+  @media (max-width: 374px) { #home .temps3 .val.md { font-size: 17px; } }
+
+  /* sizes: refrigeration + water */
+  #home .temps3 .val.md { font-size: 64px; }
+  #home .temps3 .val .u { font-size: 26px; }
+  @media (max-width: 900px) { #home .temps3 .val.md { font-size: 54px; } #home .temps3 .val .u { font-size: 22px; } }
+  @media (max-width: 520px) { #home .temps3 .val.md { font-size: 23px; } #home .temps3 .val .u { font-size: 11px; } }
+  @media (max-width: 374px) { #home .temps3 .val.md { font-size: 18px; } #home .temps3 .val .u { font-size: 10px; } }
+  /* AT-219: Home anchor card big values, same sizes as Home Refrigeration (#home .temps3) */
+  #home .anchbig { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; margin-top: 2px; }
+  #home .anchbig .abcol { min-width: 0; }
+  #home .anchbig .abrow { display: flex; flex-direction: row; align-items: flex-end; justify-content: flex-start; gap: 6px; min-width: 0; }
+  #home .anchbig .val { flex: 0 0 auto; line-height: 1; }
+  #home .anchbig .lab { flex: 0 1 auto; white-space: nowrap; line-height: 1.15; padding-bottom: 6px; }
+  #home .anchbig .note { margin-top: 4px; }
+  #home .anchbig .val.md { font-size: 64px; }
+  #home .anchbig .val .u { font-size: 26px; }
+  @media (max-width: 900px) { #home .anchbig .val.md { font-size: 54px; } #home .anchbig .val .u { font-size: 22px; } }
+  @media (max-width: 520px) { #home .anchbig { gap: 8px; } #home .anchbig .abrow { gap: 3px; } #home .anchbig .lab { font-size: 11px; padding-bottom: 2px; } #home .anchbig .val.md { font-size: 23px; } #home .anchbig .val .u { font-size: 11px; } }
+  @media (max-width: 374px) { #home .anchbig .val.md { font-size: 18px; } #home .anchbig .val .u { font-size: 10px; } }
+  /* percentages as large as fit (sized for 100.0%), both halves the same size. */
+  #home .wfsplit .val.md { font-size: 116px; line-height: 1; }
+  #home .wfsplit .val .u { font-size: 46px; }
+  @media (max-width: 900px) { #home .wfsplit .val.md { font-size: 52px; } #home .wfsplit .val .u { font-size: 22px; } }
+  @media (min-width: 600px) and (max-width: 900px) { #home .wfsplit .val.md { font-size: 66px; } #home .wfsplit .val .u { font-size: 28px; } }
+  @media (min-width: 700px) and (max-width: 900px) { #home .wfsplit .val.md { font-size: 82px; } #home .wfsplit .val .u { font-size: 34px; } }
+  @media (min-width: 768px) and (max-width: 900px) { #home .wfsplit .val.md { font-size: 94px; } #home .wfsplit .val .u { font-size: 38px; } }
+  @media (max-width: 520px) {
+    #home .wfsplit .gauge-sm { gap: 6px; }
+    #home .wfsplit .gauge-sm svg { width: 52px; height: 52px; }
+    #home .wfsplit .wflab { gap: 4px; }
+    #home .wfsplit .wfgal { font-size: 11px; }
+    #home .wfsplit .val.md { font-size: 31px; }
+    #home .wfsplit .val .u { font-size: 14px; }
+  }
+  @media (min-width: 414px) and (max-width: 520px) { #home .wfsplit .val.md { font-size: 37px; } #home .wfsplit .val .u { font-size: 17px; } }
+  @media (max-width: 374px) { #home .wfsplit .val.md { font-size: 28px; } #home .wfsplit .val .u { font-size: 13px; } }
+  /* Water/Fuel percentages the same size as the Refrigeration temperatures, units (% / °F) matched too. */
+  #home .wfsplit .val.md { font-size: 64px; }
+  #home .wfsplit .val .u { font-size: 26px; }
+  @media (max-width: 900px) { #home .wfsplit .val.md { font-size: 54px; } #home .wfsplit .val .u { font-size: 22px; } }
+  @media (max-width: 520px) { #home .wfsplit .val.md { font-size: 23px; } #home .wfsplit .val .u { font-size: 11px; } }
+  @media (max-width: 374px) { #home .wfsplit .val.md { font-size: 18px; } #home .wfsplit .val .u { font-size: 10px; } }
+
+  /* Power summary: fit 3-digit hours (e.g. 221h 05m) and TIME TO EMPTY */
+  @media (min-width: 481px) and (max-width: 1099px) {
+    #power > .pwhead.pwcompact { grid-template-columns: minmax(0, 0.72fr) minmax(0, 0.95fr) minmax(0, 0.85fr) minmax(0, 1.48fr); }
+  }
+  @media (max-width: 480px) {
+    #power > .pwhead.pwcompact { grid-template-columns: minmax(0, 0.58fr) minmax(0, 0.96fr) minmax(0, 0.78fr) minmax(0, 1.46fr); }
+  }
+
+  /* Barometer trend centered in the space between the value and the right edge, one line where it fits. */
+  .cctile .cctbig.bwval .bwtrend { margin: 0 auto; text-align: center; }
+  @media (min-width: 521px) { .cctile .cctbig.bwval .bwtrend { white-space: nowrap; } }
+  /* chart data lines about 1.5-2 px on screen at every width (no viewBox scaling); end dots about 7 px. Anchor maps untouched. */
+  svg.wchart polyline, svg.wchart path[stroke]:not([fill]:not([fill="none"])), svg.ccenv polyline, svg.pwchart polyline, svg.slchart polyline, svg.sldetchart polyline { vector-effect: non-scaling-stroke; stroke-width: 1.75px; }
+  svg.wchart path[fill="none"][stroke] { vector-effect: non-scaling-stroke; stroke-width: 1.75px; }
+  svg.wchart circle[stroke], svg.pwchart circle[stroke] { vector-effect: non-scaling-stroke; }
+  svg.wchart circle[stroke], svg.pwchart circle { stroke-width: 1.5px; }
+  /* Starlink value tiles and detail overlay. */
+  button.sltap { display: block; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  button.sltap .ch .go { font-size: 22px; }
+  button.sltap .note { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sldetwrap { padding: 12px; align-items: center; }
+  .sldetwrap .infosheet { max-width: 1100px; width: 100%; border-radius: 16px; max-height: 90vh; }
+  .sldetwrap .infohd h2 { font-size: 14px; }
+  .sldetwrap .sldetchart { margin: 6px 0 8px; }
+  /* Starlink Events overlay. */
+  button.card.slevents { font: inherit; color: inherit; text-align: left; }
+  button.card.slevents .ch .go { margin-left: auto; font-size: 22px; color: var(--muted); }
+  .slevtl { margin: 4px 0 10px; }
+  .slevsel { margin: 0 2px 12px; }
+  .slevname { font-size: 17px; font-weight: 750; color: var(--ink); }
+  .slevdesc { font-size: 13.5px; line-height: 1.35; color: var(--muted); margin-top: 3px; }
+  .slevlist { max-height: 52vh; overflow-y: auto; -webkit-overflow-scrolling: touch; border-radius: 12px; background: var(--stroke); padding: 4px; }
+  .slevrow { display: flex; align-items: center; gap: 14px; width: 100%; border: 0; background: none; color: var(--ink); font: inherit; font-size: 15px; text-align: left; padding: 10px 10px; border-radius: 9px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .slevrow.sel { background: var(--card-solid); box-shadow: 0 0 0 1px var(--cc-grid); }
+  .slevtime { flex: 0 0 auto; min-width: 5.4em; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .slevnm { flex: 1 1 auto; min-width: 0; }
+  .slevfoot { margin-top: 8px; }
+  @media (max-width: 599px) { .sldetwrap { padding: 8px; } }
+  /* Starlink one row of four small tiles (Uptime, Latency, Power, Devices connected); 2x2 on phones. Then Events | Throughput, then Obstructions | Alignment. */
+  .slfour { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; align-items: stretch; }
+  .slfour > .card { margin-bottom: 0; min-width: 0; }
+  .slfour .ch h2 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @media (min-width: 760px) {
+    .slfour { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 0; }
+    #starlinkp > .slfour, #starlinkp > .slpair, #starlinkp > .slstatus, #starlinkp > .slsrc { grid-column: 1 / -1; }
+    #starlinkp > .sldevtile { grid-column: auto; }
+  }
+  @media (min-width: 760px) and (max-width: 1023px) { .slfour .ch h2 { font-size: 9.5px; letter-spacing: .2px; } .slfour .ch .ic svg { width: 13px; height: 13px; } .slfour .ch { gap: 4px; } }
+  /* keep the Devices connected title whole in the small tiles. */
+  @media (max-width: 420px) { .slfour .ch h2 { font-size: 9.5px; letter-spacing: .3px; } .slfour .ch { gap: 4px; } .slfour .ch .ic svg { width: 13px; height: 13px; } }
+  /* gallons right of the %, bottom-aligned, one line. */
+  #home .wfsplit .wfvalrow { display: flex; align-items: flex-end; gap: 6px; white-space: nowrap; min-width: 0; }
+  #home .wfsplit .wfvalrow .val { flex: 0 0 auto; }
+  #home .wfsplit .wfvalrow .wfgal { flex: 0 0 auto; font-size: 16px; color: var(--muted); line-height: 1.15; padding-bottom: 6px; white-space: nowrap; }
+  @media (max-width: 900px) { #home .wfsplit .wfvalrow .wfgal { font-size: 14px; padding-bottom: 5px; } }
+  @media (max-width: 520px) { #home .wfsplit .wfvalrow { gap: 3px; } #home .wfsplit .wfvalrow .wfgal { font-size: 10px; padding-bottom: 2px; } }
+  /* wind chart headings as HTML at card-heading size (were SVG text scaled up with the chart). */
+  .wpair-speed { display: block; }
+  .wctitle { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: var(--cc-muted); margin: 2px 0 2px; }
+  /* Home wind Speed / Gust / Direction values at the Refrigeration / Water-Fuel value size. */
+  .wread.whome .wcol .val.big { font-size: 64px; line-height: 1; white-space: nowrap; }
+  .wread.whome .wcol .val.big .u { font-size: 26px; }
+  @media (max-width: 900px) { .wread.whome .wcol .val.big { font-size: 54px; } .wread.whome .wcol .val.big .u { font-size: 22px; } }
+  @media (max-width: 520px) { .wread.whome .wcol .val.big { font-size: 23px; letter-spacing: -.5px; } .wread.whome .wcol .val.big .u { font-size: 11px; } }
+  @media (max-width: 374px) { .wread.whome .wcol .val.big { font-size: 18px; } .wread.whome .wcol .val.big .u { font-size: 10px; } }
+  /* tide MLLW height in the open space of the Next low / Next high rows. */
+  .kv.tidemllw { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 8px; }
+  .kv.tidemllw .tm { text-align: center; font-weight: 650; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .kv.tidemllw .k, .kv.tidemllw .v { white-space: nowrap; }
+  @media (max-width: 520px) { .kv.tidemllw { gap: 4px; font-size: 12.5px; } }
+  @media (max-width: 374px) { .kv.tidemllw { font-size: 11.5px; } }
+  /* maximize the Home Water / Fuel ring gauges. Size = the label line + big value height,
+     or larger where the half-tile width allows (phones), capped so the text and gallons stay on one line. */
+  #home .wfsplit .gauge-sm svg { width: 80px; height: 80px; }
+  @media (max-width: 900px) { #home .wfsplit .gauge-sm svg { width: 70px; height: 70px; } }
+  @media (max-width: 520px) { #home .wfsplit .gauge-sm svg { width: 58px; height: 58px; } }
+  @media (max-width: 374px) { #home .wfsplit .gauge-sm svg { width: 54px; height: 54px; } }
+  /* max/min labels on the wind charts. */
+  /* Water tab Fresh water card in the Home Water tile style. */
+  .fwhome { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .fwhome svg { width: 96px; height: 96px; flex: none; transform: rotate(135deg); }
+  .fwhome .wfvalrow { display: flex; align-items: flex-end; gap: 6px; white-space: nowrap; min-width: 0; }
+  .fwhome .wfvalrow .val { flex: 0 0 auto; }
+  .fwhome .val.md { font-size: 64px; line-height: 1; font-weight: 800; letter-spacing: -1px; color: var(--cc-navy); }
+  .fwhome .val .u { font-size: 26px; }
+  .fwhome .wfvalrow .wfgal { flex: 0 0 auto; font-size: 16px; color: var(--muted); line-height: 1.15; padding-bottom: 6px; white-space: nowrap; }
+  @media (max-width: 900px) { .fwhome svg { width: 84px; height: 84px; } .fwhome .val.md { font-size: 54px; } .fwhome .val .u { font-size: 22px; } .fwhome .wfvalrow .wfgal { font-size: 14px; padding-bottom: 5px; } }
+  @media (max-width: 759px) { .fwhome { gap: 6px; } .fwhome svg { width: 58px; height: 58px; } .fwhome .val.md { font-size: 23px; letter-spacing: -.5px; } .fwhome .val .u { font-size: 11px; } .fwhome .wfvalrow { gap: 3px; } .fwhome .wfvalrow .wfgal { font-size: 10px; padding-bottom: 2px; } }
+  @media (max-width: 374px) { .fwhome svg { width: 54px; height: 54px; } .fwhome .val.md { font-size: 18px; } .fwhome .val .u { font-size: 10px; } }
+  /* attention chip at the top of Home, tappable. */
+  .attnbtn { display: flex; align-items: center; gap: 6px; width: 100%; border: 0; background: none; padding: 0; margin: 0 0 10px; font: inherit; text-align: left; cursor: pointer; }
+  .attnbtn .attn { margin-bottom: 0; flex: 1 1 auto; }
+  .attnbtn .attngo { color: var(--muted); font-size: 18px; line-height: 1; padding-right: 4px; }
+  .attnhist { font-size: 13px; color: var(--muted); }
+  /* Throughput above the four-tile row; Events alone in its row spans full width at 760 px and up. */
+  @media (min-width: 760px) { #starlinkp > button.slthru, #starlinkp > .card.slevents { grid-column: 1 / -1; } }
+  /* Past alerts list. */
+  .ahlist { display: flex; flex-direction: column; }
+  .ahrow { padding: 8px 0; border-bottom: 1px solid var(--cc-grid); }
+  .ahitem { font-weight: 700; color: var(--ink); font-size: 14px; }
+  .ahmeta { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12.5px; color: var(--ink); margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .ahmeta .ahk { color: var(--muted); }
+  .ahact { font-weight: 700; color: var(--cc-rust); }
+  .ahlist + .attnhist { margin-top: 8px; }
+  /* Grok usage tile at the bottom of Home. */
+  #grokuse:empty { display: none; }
+  .grokuse .guval { display: flex; align-items: flex-end; gap: 8px; margin-top: 4px; white-space: nowrap; }
+  .grokuse .gunum { font-size: 34px; font-weight: 800; line-height: 1; letter-spacing: -1px; font-variant-numeric: tabular-nums; color: var(--cc-navy); }
+  .grokuse .gunum .u { font-size: 16px; font-weight: 700; letter-spacing: 0; margin-left: 1px; }
+  .grokuse .gulab { font-size: 12px; color: var(--cc-muted); line-height: 1.15; padding-bottom: 3px; }
+  .grokuse .guval.guwarn .gunum { color: var(--cc-golddk); }
+  .grokuse .guval.guhigh .gunum { color: var(--cc-rust); }
+  .grokuse .gbar { height: 4px; border-radius: 2px; background: var(--cc-grid); margin: 8px 0 6px; overflow: hidden; }
+  .grokuse .gbar i { display: block; height: 100%; background: var(--cc-navy); border-radius: 2px; }
+  .grokuse .gbar.guwarn i { background: var(--cc-golddk); }
+  .grokuse .gbar.guhigh i { background: var(--cc-rust); }
+  .grokuse .gureset { font-size: 13px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .grokuse .gufoot { margin-top: 2px; }
+  /* Dec 18, 2026: Fridge tile duty block overflowed the card when line 2 is long ("Usual 51% · runs 7.1 min, usual 5 min" with Check for frost).
+     Cause: .frdu stayed white-space: nowrap on tablets and wide screens, and the <=759 px rule set nowrap again on phones; the grid item's min-width:auto then kept
+     .frdutyc as wide as that line. Fix: let only the Fridge tile (first card) wrap its lines inside the card. Freezer / Chest Freezer keep their rules. */
+  #fridgep .frrow > .card.frcompact:first-child .frbody > .frdutyc { min-width: 0; max-width: 100%; box-sizing: border-box; }
+  #fridgep .frrow > .card.frcompact:first-child .frbody > .frdutyc .frdm,
+  #fridgep .frrow > .card.frcompact:first-child .frbody > .frdutyc .frdu,
+  #fridgep .frrow > .card.frcompact:first-child .frbody > .frdutyc .frds { white-space: normal; max-width: 100%; min-width: 0; overflow-wrap: break-word; }
+
+  /* Music tab (Fusion stereo, Dec 19, 2026) */
+  nav.tabs .row { grid-template-columns: repeat(10, 1fr); max-width: 950px; }
+  @media (max-width: 420px) { nav.tabs a { font-size: 8px; letter-spacing: -0.3px; } nav.tabs a svg { width: 22px; height: 22px; } }
+  .muhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .muname { font-size: 18px; font-weight: 750; }
+  .muright { display: flex; align-items: center; gap: 8px; flex: none; }
+  .mupower { appearance: none; -webkit-appearance: none; font: inherit; font-size: 13.5px; font-weight: 700; padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--teal); background: var(--teal); color: #fff; cursor: pointer; }
+  .mupower.on { background: transparent; color: var(--ink); border-color: var(--stroke); }
+  .mupower:disabled, .mubtn:disabled, .musrbtn:disabled { opacity: .45; cursor: default; }
+  .muowner { margin-top: 8px; }
+  .muerr { color: var(--red); font-weight: 650; margin-top: 6px; }
+  .muoff { font-size: 22px; font-weight: 750; margin: 4px 0 2px; }
+  /* Album art on Now Playing + Home mini player (the owner asked, Dec 21, 2026) */
+  .muart { position: relative; display: grid; place-items: center; overflow: hidden; flex: none; background: var(--track); border: 1px solid var(--stroke); color: var(--teal); }
+  .muart .muartph { display: grid; place-items: center; width: 100%; height: 100%; background: linear-gradient(150deg, rgba(15,143,138,.16), rgba(47,127,209,.10)); }
+  .muart .muartph svg { width: 46%; height: 46%; opacity: .85; }
+  .muart img.muartimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .18s ease; }
+  .muart img.muartimg.on { opacity: 1; }
+  .muartbig { width: min(260px, 72%); aspect-ratio: 1 / 1; height: auto; border-radius: 18px; margin: 6px auto 14px; box-shadow: 0 10px 26px rgba(7,28,51,.18), 0 2px 4px rgba(7,28,51,.08); }
+  @media (max-width: 520px) { .muartbig { width: min(220px, 68%); } }
+  .muartmini { width: 36px; height: 36px; border-radius: 9px; box-shadow: 0 2px 6px rgba(7,28,51,.14); }
+  .muartmini .muartph { background: var(--track); }
+  #homemini .minivol.artpad { padding-left: 46px; }
+  @media (prefers-color-scheme: dark) { .muartbig { box-shadow: 0 6px 18px rgba(0,0,0,.4); } }
+  :root.night .muartbig, :root.night .muartmini { box-shadow: none; }
+  :root.night .muart img.muartimg.on { filter: sepia(.45) hue-rotate(-25deg) saturate(1.4) brightness(.72); }
+  :root.night .muart .muartph { background: var(--track); }
+  @media (max-width: 380px) { #homemini .minivol.artpad { padding-left: 0; } }
+
+  .munow { text-align: center; padding: 6px 0 2px; }
+  .mutitle { font-size: 22px; font-weight: 750; line-height: 1.2; overflow-wrap: anywhere; }
+  .muartist { font-size: 16px; font-weight: 600; color: var(--muted); margin-top: 3px; }
+  .musrc { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+  .muprog { height: 5px; border-radius: 3px; background: var(--track); margin-top: 12px; overflow: hidden; }
+  .muprog i { display: block; height: 100%; background: var(--teal); }
+  .mutimes { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .mutransport { display: grid; grid-template-columns: 1fr 1.2fr 1fr 1.2fr; gap: 8px; margin-top: 12px; }
+  .mubtn { appearance: none; -webkit-appearance: none; font: inherit; font-size: 22px; font-weight: 700; min-height: 58px; border-radius: 12px; border: 1.5px solid var(--stroke); background: var(--track); color: var(--ink); cursor: pointer; }
+  .mubtn.mumain { background: var(--teal); border-color: var(--teal); color: #fff; font-size: 24px; }
+  .mubtn.mumute { font-size: 14px; }
+  .mubtn.mumute.on { border-color: var(--amber); color: var(--amber); }
+  .musources { display: flex; flex-wrap: wrap; gap: 8px; }
+  .musrbtn { appearance: none; -webkit-appearance: none; font: inherit; font-size: 14px; font-weight: 650; padding: 9px 13px; border-radius: 10px; border: 1.5px solid var(--stroke); background: var(--track); color: var(--ink); cursor: pointer; }
+  .musrbtn.sel { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .muzone { margin: 4px 0 10px; }
+  .muzrow { display: flex; justify-content: space-between; font-size: 14.5px; margin-bottom: 2px; }
+  .muzrow .k { color: var(--muted); }
+  .muzrow .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .muzrow .v small { font-weight: 600; color: var(--muted); }
+  .muzone input[type=range] { width: 100%; accent-color: var(--teal); height: 32px; }
+  /* Music tab economized (the owner, Dec 19, 2026 7:42 PM ET "Ecomize this page"): tighter cards; wide screens stack Stereo+Source left, Now playing+Volume right. */
+  #page-music .ptitle { margin-bottom: 8px; }
+  #musicp .card { padding: 10px 14px 10px; margin-bottom: 8px; }
+  #musicp .ch { margin-bottom: 6px; }
+  #musicp .munow { padding: 2px 0 0; }
+  #musicp .mutitle { font-size: 21px; }
+  #musicp .muprog { margin-top: 8px; }
+  #musicp .mutransport { margin-top: 8px; }
+  #musicp .mubtn { min-height: 50px; }
+  #musicp .musrbtn { padding: 7px 12px; }
+  #musicp .muzone { margin: 2px 0 6px; }
+  #musicp .muzone:last-child { margin-bottom: 2px; }
+  #musicp .muzone input[type=range] { height: 28px; }
+  #musicp .mustereo { order: 1; }
+  #musicp .munowcard { order: 2; }
+  #musicp .muvolcard { order: 3; }
+  #musicp .musrccard { order: 4; }  /* Portrait order: Stereo, Now playing, Volume, Source */
+  @media (min-width: 760px) {
+    #musicp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; }
+    #musicp > * { margin-bottom: 0; min-width: 0; }
+    #musicp { grid-template-areas: "stereo now" "volume now" "source now"; grid-template-rows: auto auto auto; align-content: start; }
+    #musicp .mustereo { grid-area: stereo; }
+    #musicp .munowcard { grid-area: now; align-self: start; }
+    #musicp .muvolcard { grid-area: volume; }
+    #musicp .musrccard { grid-area: source; align-self: start; }
+  }
+
+  /* Boat Player (Aux) on the Music tab (the owner asked, Dec 22, 2026: YouTube Music, Pandora, Internet Radio through the Pi -> Fusion AUX IN). Large text for phone/iPad. */
+  #boatplayer { margin-top: 10px; }
+  #boatplayer .card { padding: 12px 14px 14px; }
+  #boatplayer .bphead { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  #boatplayer .bpheadr { display: flex; align-items: center; gap: 10px; }
+  #boatplayer .bpstop { min-height: 44px; font-size: 16px; padding: 4px 16px; }
+  #boatplayer .bphead h2 { font-size: 20px; margin: 0; font-weight: 800; color: var(--cc-navy); }
+  #boatplayer .bpstate { font-size: 15px; font-weight: 700; padding: 4px 11px; border-radius: 999px; background: var(--track); color: var(--muted); white-space: nowrap; }
+  #boatplayer .bpstate.on { color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, transparent); }
+  #boatplayer .bpnow { display: flex; gap: 12px; align-items: center; padding: 10px; border-radius: 14px; background: var(--track); }
+  #boatplayer .bpart { width: 84px; height: 84px; border-radius: 12px; object-fit: cover; flex: none; background: color-mix(in srgb, var(--muted) 18%, transparent); display: grid; place-items: center; font-size: 36px; color: var(--muted); }
+  #boatplayer .bpmeta { flex: 1 1 auto; min-width: 0; }
+  #boatplayer .bpsrc { font-size: 14px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
+  #boatplayer .bptitle { font-size: 20px; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+  #boatplayer .bpartist { font-size: 17px; color: var(--muted); line-height: 1.25; overflow-wrap: anywhere; }
+  #boatplayer .bptime { font-size: 15px; color: var(--muted); margin-top: 2px; }
+  #boatplayer .bptrans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  #boatplayer .bpbtn { appearance: none; -webkit-appearance: none; font: inherit; font-size: 18px; font-weight: 750; min-height: 54px; padding: 6px 10px; border-radius: 12px; border: 1.5px solid var(--stroke); background: var(--track); color: var(--ink); cursor: pointer; }
+  #boatplayer .bpbtn.main { background: var(--teal); border-color: var(--teal); color: #fff; }
+  #boatplayer .bpbtn:disabled { opacity: .45; cursor: default; }
+  #boatplayer .bpbtn.small { min-height: 46px; font-size: 16px; padding: 4px 12px; }
+  #boatplayer .bpaux { display: flex; align-items: center; gap: 12px; margin-top: 10px; font-size: 17px; font-weight: 650; cursor: pointer; min-height: 44px; }
+  #boatplayer .bpaux input { width: 28px; height: 28px; accent-color: var(--teal); flex: none; }
+  #boatplayer .bptabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0 10px; }
+  #boatplayer .bptab { appearance: none; -webkit-appearance: none; font: inherit; font-size: 17px; font-weight: 750; min-height: 50px; border-radius: 12px; border: 1.5px solid var(--stroke); background: var(--track); color: var(--ink); cursor: pointer; padding: 4px 6px; }
+  #boatplayer .bptab.sel { background: var(--cc-navy); border-color: var(--cc-navy); color: var(--card, #fff); }
+  #boatplayer .bpsearch { display: flex; gap: 8px; }
+  #boatplayer .bpinput { flex: 1 1 auto; min-width: 0; font: inherit; font-size: 18px; padding: 10px 12px; min-height: 50px; border-radius: 12px; border: 1.5px solid var(--stroke); background: var(--card, #fff); color: var(--ink); }
+  #boatplayer .bprow { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 6px 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--stroke); }
+  #boatplayer .bprow img { grid-row: 1 / span 2; }
+  #boatplayer .bprbtns { grid-column: 2; }
+  #boatplayer .bprow img, #boatplayer .bpthumb { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; flex: none; background: var(--track); }
+  #boatplayer .bprtxt { flex: 1 1 auto; min-width: 0; }
+  #boatplayer .bprtitle { font-size: 18px; font-weight: 750; line-height: 1.25; overflow-wrap: break-word; }
+  #boatplayer .bprsub { font-size: 15px; color: var(--muted); line-height: 1.25; }
+  #boatplayer .bprbtns { display: flex; gap: 8px; }
+  #boatplayer .bprbtns .bpbtn { flex: 1 1 0; }
+  #boatplayer .bprbtns:empty { display: none; }
+  #boatplayer .bpqh { font-size: 18px; font-weight: 800; margin: 14px 0 4px; display: flex; justify-content: space-between; align-items: center; }
+  #boatplayer .bpq .bprow.cur { background: color-mix(in srgb, var(--teal) 12%, transparent); border-radius: 10px; padding-left: 6px; padding-right: 6px; }
+  /* YouTube Music browser. Large text and generous tap targets for iPad/phone. */
+  #boatplayer .ytnav { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 12px; }
+  #boatplayer .ytpill { appearance: none; -webkit-appearance: none; font: inherit; font-size: 17px; font-weight: 750; min-height: 48px; padding: 6px 16px; border-radius: 999px; border: 1.5px solid var(--stroke); background: var(--track); color: var(--ink); cursor: pointer; flex: 1 1 auto; }
+  #boatplayer .ytpill.sel { background: var(--teal); border-color: var(--teal); color: #fff; }
+  #boatplayer .ytfilters { display: flex; gap: 8px; margin-top: 10px; }
+  #boatplayer .ytfilters .ytpill { flex: 1 1 0; }
+  #boatplayer .ytbanner { margin-bottom: 10px; }
+  #boatplayer .ytbanner div { margin-top: 4px; }
+  #boatplayer .ytnote { font-size: 16px; color: var(--muted); line-height: 1.35; margin: 6px 0 8px; }
+  #boatplayer .ytload { font-size: 17px; color: var(--muted); margin: 8px 0; }
+  #boatplayer .ytrow { grid-template-columns: 64px minmax(0, 1fr); }
+  #boatplayer .ytart img, #boatplayer .ytart .ytph { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; display: grid; place-items: center; background: var(--track); font-size: 28px; color: var(--muted); }
+  #boatplayer .ytrow .ytart { grid-row: 1 / span 2; }
+  #boatplayer .ytbtns { flex-wrap: wrap; }
+  #boatplayer .ytbtns .bpbtn { flex: 1 1 0; min-width: 88px; min-height: 46px; font-size: 16px; }
+  #boatplayer .ytrow.cur { background: color-mix(in srgb, var(--teal) 12%, transparent); border-radius: 10px; padding-left: 6px; padding-right: 6px; }
+  #boatplayer .yttop { display: flex; gap: 8px; margin: 6px 0 8px; }
+  #boatplayer .yttop .bpbtn { flex: 1 1 0; min-height: 52px; font-size: 18px; }
+  #boatplayer .ytcards { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 6px; }
+  @media (min-width: 760px) { #boatplayer .ytcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  #boatplayer .ytcard { border: 1.5px solid var(--stroke); border-radius: 14px; padding: 10px; background: var(--card, #fff); }
+  #boatplayer .ytcardmain { display: flex; gap: 12px; align-items: center; cursor: pointer; min-height: 72px; }
+  #boatplayer .ytcardimg, #boatplayer .ytcard .ytph { width: 72px; height: 72px; border-radius: 10px; object-fit: cover; flex: none; display: grid; place-items: center; background: var(--track); font-size: 30px; color: var(--muted); }
+  #boatplayer .ytcard .ytbtns { margin-top: 8px; display: flex; gap: 8px; }
+  #boatplayer .ytplhead { margin-bottom: 8px; }
+  #boatplayer .ytback { min-height: 48px; font-size: 18px; padding: 4px 18px; }
+  #boatplayer .ytplinfo { display: flex; gap: 12px; align-items: center; margin-bottom: 6px; }
+  #boatplayer .ytplimg, #boatplayer .ytplinfo .ytph { width: 96px; height: 96px; border-radius: 12px; object-fit: cover; flex: none; display: grid; place-items: center; background: var(--track); font-size: 36px; color: var(--muted); }
+  #boatplayer .ytpltitle { font-size: 21px; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+  #boatplayer .ytshelf { margin-top: 12px; }
+  #boatplayer .ytshelfh { font-size: 19px; font-weight: 800; margin-bottom: 6px; color: var(--cc-navy); }
+  #boatplayer .ytshelfrow { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
+  #boatplayer .ytmix { flex: 0 0 170px; border: 1.5px solid var(--stroke); border-radius: 14px; padding: 8px; background: var(--card, #fff); display: flex; flex-direction: column; }
+  #boatplayer .ytmiximg, #boatplayer .ytmix .ytph { width: 100%; aspect-ratio: 1 / 1; border-radius: 10px; object-fit: cover; display: grid; place-items: center; background: var(--track); font-size: 36px; color: var(--muted); }
+  #boatplayer .ytmixtitle { font-size: 17px; font-weight: 750; line-height: 1.25; margin-top: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  #boatplayer .ytmixsub { font-size: 15px; color: var(--muted); line-height: 1.25; margin-bottom: 6px; }
+  #boatplayer .ytmixbtns { display: flex; gap: 6px; margin-top: auto; }
+  #boatplayer .ytmixbtns .bpbtn { flex: 1 1 0; min-height: 46px; font-size: 16px; padding: 4px 6px; }
+  #boatplayer .bpstations { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+  #boatplayer .bpstn { appearance: none; -webkit-appearance: none; font: inherit; text-align: left; min-height: 64px; padding: 8px 12px; border-radius: 12px; border: 1.5px solid var(--stroke); background: var(--track); color: var(--ink); cursor: pointer; display: flex; flex-direction: column; justify-content: center; position: relative; }
+  #boatplayer .bpstn b { font-size: 18px; font-weight: 800; line-height: 1.2; }
+  #boatplayer .bpstations .bpstn b, #boatplayer .bpstations .bpstn small { padding-right: 76px; }
+  #boatplayer .bpstn small { font-size: 15px; color: var(--muted); }
+  #boatplayer .bpstn.sel { background: var(--teal); border-color: var(--teal); color: #fff; }
+  #boatplayer .bpstn.sel small { color: rgba(255,255,255,.85); }
+  #boatplayer .bpstn .bpdel { position: absolute; right: 6px; top: 6px; font-size: 15px; font-weight: 700; padding: 3px 9px; border-radius: 8px; border: 1px solid var(--stroke); background: var(--card, #fff); color: var(--muted); }
+  #boatplayer .bpadd { margin-top: 12px; display: grid; gap: 8px; }
+  #boatplayer .bpnote { font-size: 17px; line-height: 1.4; padding: 12px; border-radius: 12px; background: var(--track); }
+  #boatplayer .bpnote b { font-size: 18px; }
+  #boatplayer .bpnote ul { margin: 6px 0 0; padding-left: 22px; }
+  #boatplayer .bpmsg { font-size: 16px; color: var(--amber); margin-top: 6px; min-height: 0; }
+  #boatplayer .bpguest { font-size: 16px; color: var(--muted); margin-top: 8px; }
+  #boatplayer .bppd { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  @media (min-width: 760px) { #boatplayer .bpart { width: 104px; height: 104px; } }
+
+  /* Home mini player */
+  #homemini:empty { display: none; }
+  #homemini .miniplayer { display: flex; align-items: center; gap: 10px; padding: 8px 12px; cursor: pointer; }
+  #homemini .miniic { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--track); color: var(--teal); flex: none; }
+  #homemini .miniic svg { width: 17px; height: 17px; }
+  #homemini .minitxt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.2; font-size: 14px; }
+  #homemini .minitxt b { font-weight: 750; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #homemini .minitxt small { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #homemini .minioff .minitxt { flex-direction: row; gap: 4px; color: var(--muted); }
+  #homemini .minioff .minitxt b { color: var(--ink); }
+  #homemini .minibtnsw { display: flex; gap: 6px; flex: none; }
+  #homemini .minibtn { appearance: none; -webkit-appearance: none; font: inherit; font-size: 16px; font-weight: 700; width: 40px; height: 36px; border-radius: 10px; border: 1.5px solid var(--stroke); background: var(--track); color: var(--ink); cursor: pointer; }
+  #homemini .minibtn.minimain { background: var(--teal); border-color: var(--teal); color: #fff; }
+  #homemini .mupower.minibtn { width: auto; height: 34px; padding: 0 12px; font-size: 13px; }
+  #homemini .minigo { font-size: 22px; color: var(--muted); flex: none; line-height: 1; }
+
+  /* Home mini player: mute + global volume */
+  #homemini .miniplayer.miniwithvol { display: block; padding: 8px 12px 6px; }
+  #homemini .minitop { display: flex; align-items: center; gap: 10px; }
+  #homemini .minibtn.minimute { width: 40px; }
+  #homemini .minibtn.minimute svg { width: 19px; height: 19px; vertical-align: middle; }
+  #homemini .minibtn.minimute.on { background: var(--amberbg); border-color: var(--amber); color: var(--amber); }
+  #homemini .minivol { display: flex; align-items: center; gap: 10px; margin-top: 2px; padding: 2px 0 0 40px; cursor: default; }
+  #homemini .minivolico { flex: none; width: 18px; height: 18px; color: var(--muted); display: grid; place-items: center; }
+  #homemini .minivolico svg { width: 18px; height: 18px; }
+  #homemini .minivol.ismuted .minivolico { color: var(--amber); }
+  #homemini .minivol input[type=range] { flex: 1 1 auto; min-width: 0; height: 28px; accent-color: var(--teal); margin: 0; }
+  #homemini .minivolbar { flex: 1 1 auto; height: 5px; border-radius: 3px; background: var(--track); overflow: hidden; }
+  #homemini .minivolbar i { display: block; height: 100%; background: var(--teal); }
+  #homemini .minivolval { flex: none; min-width: 40px; text-align: right; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  #homemini .minivolval small { font-weight: 600; color: var(--muted); }
+  @media (max-width: 420px) {
+    #homemini .minitop { gap: 7px; }
+    #homemini .minibtnsw { gap: 4px; }
+    #homemini .minibtn { width: 36px; height: 34px; }
+    #homemini .minivol { padding-left: 0; gap: 8px; }
+  }
+  /* Cameras tab (Blink, owner-only) + scrollable tab bar (the owner, Dec 19, 2026 8:39 PM ET: "make it so you can scroll them") */
+  nav.tabs .row {
+    display: flex; flex-wrap: nowrap; justify-content: flex-start;
+    overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; -ms-overflow-style: none;
+    max-width: 950px; margin: 0 auto; gap: 2px;
+    scroll-snap-type: none; overscroll-behavior-x: contain;
+  }
+  nav.tabs .row::-webkit-scrollbar { display: none; width: 0; height: 0; }
+  nav.tabs .row::before, nav.tabs .row::after { content: ''; margin: auto; }
+  nav.tabs .row a, nav.tabs .row a { flex: 0 0 auto; min-width: 70px; padding: 4px 8px 2px; white-space: nowrap; }
+  nav.tabs .row a span { white-space: nowrap; }
+  @media (max-width: 420px) { nav.tabs .row a { min-width: 64px; padding: 4px 6px 2px; font-size: 9px; letter-spacing: -0.1px; } nav.tabs .row a svg { width: 22px; height: 22px; } }
+  #camerasp .camtop { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 2px 8px; flex-wrap: wrap; }
+  #camerasp .camnet { font-size: 13.5px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+  #camerasp .camdot { width: 9px; height: 9px; border-radius: 50%; background: var(--faint); display: inline-block; }
+  #camerasp .camdot.ok { background: var(--teal); }
+  #camerasp .cambtn { appearance: none; -webkit-appearance: none; font: inherit; font-size: 14px; font-weight: 650; padding: 8px 14px; border-radius: 10px; border: 1.5px solid var(--stroke); background: var(--track); color: var(--ink); cursor: pointer; }
+  #camerasp .cambtn:disabled { opacity: .6; cursor: default; }
+  #camerasp .camsnap { display: block; width: 100%; margin-top: 10px; background: var(--teal); border-color: var(--teal); color: #fff; min-height: 42px; }
+  #camerasp .camgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
+  #camerasp .camgrid .card { margin-bottom: 10px; }
+  #camerasp .camimg { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; background: var(--track); margin: 2px 0 6px; }
+  #camerasp .cammsg { margin-top: 6px; }
+  #camerasp .camplayer { margin: 4px 0 10px; }
+  #camerasp .camplayer video { display: block; width: 100%; max-height: 70vh; border-radius: 10px; background: #000; }
+  #camerasp .camplaybar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
+  #camerasp .clipgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 4px; }
+  #camerasp .clipitem { appearance: none; -webkit-appearance: none; font: inherit; text-align: left; padding: 0 0 6px; border-radius: 10px; border: 1.5px solid var(--stroke); background: var(--track); color: var(--ink); cursor: pointer; overflow: hidden; position: relative; display: flex; flex-direction: column; }
+  #camerasp .clipitem.on { border-color: var(--teal); }
+  #camerasp .clipitem img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
+  #camerasp .clipkind { position: absolute; top: 6px; left: 6px; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 6px; background: rgba(0,0,0,.55); color: #fff; }
+  #camerasp .clipname { font-size: 13px; font-weight: 650; padding: 5px 8px 0; }
+  #camerasp .clipwhen { font-size: 11.5px; opacity: .8; padding: 1px 8px 0; }
+
+  /* Reports tab (Dec 20, 2026): full-width link cards */
+  #reportsp .card { width: 100%; }
+  #reportsp .ch h2 { margin: 0; }
+  .rpbig { display: flex; align-items: center; gap: 12px; padding: 14px 14px; border-radius: 12px; text-decoration: none; color: #fff; background: var(--teal); box-shadow: var(--shadow); min-height: 64px; }
+  .rpbig .rpdoc { flex: 0 0 auto; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: rgba(255,255,255,.18); }
+  .rpbig .rpdoc svg { width: 24px; height: 24px; }
+  .rpbig .rptext { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .rpbig .rptext b { font-size: 17px; font-weight: 750; line-height: 1.2; }
+  .rpbig .rptext small { font-size: 12.5px; opacity: .9; overflow-wrap: anywhere; }
+  .rpbig .rpopen { flex: 0 0 auto; font-size: 13px; font-weight: 700; padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,.2); white-space: nowrap; }
+  .rplist { display: flex; flex-direction: column; }
+  .rplive { margin-top: 8px; }
+  .rplink { display: flex; align-items: center; gap: 10px; padding: 10px 2px; border-bottom: 1px solid var(--stroke); text-decoration: none; color: var(--ink); min-height: 44px; }
+  .rplist .rplink:last-child { border-bottom: 0; }
+  .rplink .rptext { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .rplink .rptext b { font-size: 15px; font-weight: 650; line-height: 1.25; color: var(--teal); }
+  .rplink .rptext small { font-size: 12.5px; color: var(--muted); line-height: 1.3; }
+  .rplink .rparrow { flex: 0 0 auto; font-size: 17px; color: var(--muted); }
+  .rpgroup { font-size: 12px; font-weight: 750; letter-spacing: .4px; text-transform: uppercase; color: var(--muted); margin: 10px 0 0; }
+  .rpgroup:first-child { margin-top: 0; }
+  /* Reports tab Copy / Delete controls (Dec 20, 2026) */
+  .rprow { display: flex; align-items: center; gap: 6px; border-bottom: 1px solid var(--stroke); }
+  .rplist .rprow:last-child { border-bottom: 0; }
+  .rprow .rplink { flex: 1 1 auto; min-width: 0; border-bottom: 0; }
+  .rpacts { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; }
+  .rpact { flex: 0 0 auto; appearance: none; -webkit-appearance: none; font: inherit; font-size: 12.5px; font-weight: 700; line-height: 1; min-height: 32px; min-width: 58px; padding: 0 10px; border-radius: 999px; border: 1.5px solid var(--stroke); background: var(--track); color: var(--teal); cursor: pointer; white-space: nowrap; }
+  .rpact.rpdel { color: var(--red); border-color: var(--redbg); background: var(--redbg); }
+  .rpact.rpcopied { color: var(--ok); border-color: var(--ok); }
+  .rpact:disabled { opacity: .6; cursor: default; }
+  .rpbigwrap { display: flex; align-items: stretch; gap: 8px; }
+  .rpbigwrap .rpbig { flex: 1 1 auto; min-width: 0; }
+  .rpbigacts { flex: 0 0 auto; display: flex; align-items: center; }
+  .rpbigwrap .rpact { min-height: 44px; border-color: var(--teal); background: transparent; }
+  .rpbig .rpopen { display: none; }
+  @media (min-width: 600px) { .rpbig .rpopen { display: inline-block; } }
+  .rpmsg { margin-top: 6px; }
+
+  /* ---------- Condition-based refrigeration (Dec 21, 2026): ambient strip + Frost & efficiency trend ---------- */
+  .frdutyc.neutral { border-right-color: var(--cc-gold); }
+  #fridgep .frrow .frdutyc .frdu { white-space: normal !important; overflow-wrap: normal !important; }
+  #fridgep .frrow .frdutyc .frdu .frnw { white-space: nowrap; }
+  .frexplab.frexpl { right: auto; transform: translateY(-120%); }
+  #fridgep .frrow .frdutyc .frdu.bld { font-size: 12px !important; line-height: 1.25 !important; white-space: normal !important; max-width: 13em; margin-left: auto; color: var(--cc-muted); font-style: italic; }
+  @media (min-width: 760px) { #fridgep .frrow .frdutyc .frdu.bld { font-size: 15px !important; } }
+  #fridgep .frambc .frchart svg.spark, #fridgep .frambc .frchart .fry { height: 60px; }
+  .frl-out { stroke: var(--cc-gold); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+  .frl-in { stroke: var(--teal); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+  .framblg { display: flex; justify-content: flex-end; gap: 14px; font-size: 12px; color: var(--cc-muted); margin: -2px 0 2px; flex-wrap: wrap; }
+  .framblg b { color: var(--cc-ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .framblg i { display: inline-block; width: 14px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 5px; }
+  .framblg .lo i { border-color: var(--cc-gold); } .framblg .li i { border-color: var(--teal); }
+  .frexpnote { font-size: 11px; color: var(--cc-muted); text-align: right; margin: -2px 0 0; font-style: italic; }
+  .frtsel { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin: 2px 0 8px; }
+  .frtsel .seg button { min-width: 40px; }
+  .frthdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12.5px; color: var(--cc-ink); margin-bottom: 6px; flex-wrap: wrap; }
+  .frtpill { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 10px; border: 1px solid currentColor; white-space: nowrap; }
+  .frtpill.green { color: var(--cc-sail); } .frtpill.slate { color: var(--cc-muted); } .frtpill.neutral { color: var(--cc-golddk); } .frtpill.amber { color: #c98a1b; } .frtpill.red { color: var(--cc-rust); }
+  .frtnote { font-size: 11.5px; margin: 0 0 6px; }
+  .frtgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  @media (min-width: 760px) { .frtgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; } }
+  .frtmini { min-width: 0; }
+  .frtmh { display: flex; align-items: baseline; gap: 8px; font-size: 12px; margin-bottom: 2px; white-space: nowrap; overflow: hidden; }
+  .frtmt { font-weight: 700; color: var(--cc-ink); }
+  .frtml { margin-left: auto; font-weight: 700; color: var(--cc-ink); font-variant-numeric: tabular-nums; }
+  .frtleg { color: var(--cc-muted); font-size: 11px; overflow: hidden; text-overflow: ellipsis; }
+  .frtleg i { display: inline-block; width: 12px; height: 0; border-top: 2px solid; vertical-align: middle; margin: 0 4px 0 6px; }
+  .frtleg i.act { border-color: var(--teal); } .frtleg i.exp { border-top: 1.5px dashed var(--cc-muted); }
+  .frtchart { position: relative; }
+  .frtchart .fry { position: absolute; left: 0; top: 0; height: 70px; width: 34px; pointer-events: none; }
+  .frtchart .fry span { position: absolute; right: 4px; transform: translateY(-50%); font-size: 10px; color: var(--cc-muted); white-space: nowrap; }
+  .frtplot { margin-left: 34px; position: relative; }
+  .frtsv { position: relative; }
+  .frtsvg { display: block; width: 100%; height: 70px; }
+  .frt-l { stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+  .frt-l.act, .frt-l.drift, .frt-l.cyc, .frt-l.cool { stroke: var(--teal); }
+  .frt-l.exp { stroke: var(--cc-muted); stroke-width: 1.2; stroke-dasharray: 4 3; opacity: .8; }
+  .frt-zero { stroke: var(--cc-muted); stroke-width: 1; stroke-dasharray: 2 3; opacity: .7; }
+  .frt-mk { stroke-width: 1; }
+  .frt-mk.defrost { stroke: var(--sky); stroke-width: 1.4; }
+  .frt-mk.setting { stroke: var(--cc-muted); stroke-dasharray: 2 3; opacity: .8; }
+  .frt-mk.outage, .frt-mk.excluded { stroke: var(--cc-rust); stroke-dasharray: 1 3; opacity: .7; }
+  .frtdot { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--teal); transform: translate(-50%, -50%); pointer-events: none; }
+  .frtdot.part { background: var(--cc-panel, #fff); border: 1.2px solid var(--teal); width: 6px; height: 6px; box-sizing: border-box; }
+  .frtmkls { position: relative; height: 13px; }
+  .frtmkl { position: absolute; top: 0; transform: translateX(-50%); font-size: 9.5px; color: var(--cc-muted); white-space: nowrap; line-height: 1.2; }
+  .frtmkl.defrost { color: var(--sky); font-weight: 700; }
+  .frtax { position: relative; height: 14px; margin-top: 3px; }
+  .frtax span { position: absolute; transform: translateX(-50%); font-size: 10px; color: var(--cc-muted); white-space: nowrap; }
+  .frtax span:last-child { transform: translateX(-85%); }
+  .frtnone { padding: 22px 0 22px 34px; font-size: 11.5px; }
+  .frtkey { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11px; color: var(--cc-muted); margin-top: 8px; }
+  .frtkey i.mk { display: inline-block; width: 0; height: 11px; border-left: 1.5px solid; vertical-align: -1px; margin-right: 5px; }
+  .frtkey i.mk.defrost { border-color: var(--sky); } .frtkey i.mk.setting { border-left: 1.5px dotted var(--cc-muted); } .frtkey i.mk.outage { border-left: 1.5px dotted var(--cc-rust); }
+
+  /* ---------- Refrigeration health card (Option 1, Dec 21, 2026) ---------- */
+  .frhlist { display: flex; flex-direction: column; }
+  button.frhrow { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto 14px;
+    grid-template-areas: "name badge chev" "why why chev" "since spk chev"; gap: 3px 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--cc-grid); -webkit-tap-highlight-color: transparent; }
+  .frhlist > button.frhrow:first-child { border-top: 0; padding-top: 2px; }
+  button.frhrow:focus-visible { outline: 2px solid var(--cc-teal); outline-offset: 2px; border-radius: 6px; }
+  .frhname { grid-area: name; font-weight: 700; font-size: 15px; color: var(--cc-ink); }
+  .frhbadge { grid-area: badge; justify-self: end; }
+  .frhwhy { grid-area: why; font-size: 12.5px; line-height: 1.35; color: var(--cc-ink); min-width: 0; }
+  .frhsince { grid-area: since; font-size: 11.5px; color: var(--cc-muted); }
+  .frhspk { grid-area: spk; justify-self: end; line-height: 0; }
+  button.frhrow .chev { grid-area: chev; text-align: right; color: var(--cc-muted); font-size: 15px; font-weight: 600; line-height: 1; transition: transform .15s ease; display: inline-block; }
+  button.frhrow[aria-expanded="true"] .chev { transform: rotate(90deg); color: var(--cc-teal); }
+  @media (min-width: 760px) {
+    button.frhrow { grid-template-columns: 120px 140px minmax(0, 1fr) 150px 116px 14px; grid-template-areas: "name badge why since spk chev"; gap: 0 14px; padding: 12px 0; }
+    .frhbadge { justify-self: start; }
+  }
+  .frhsp { display: block; width: 110px; height: 28px; overflow: visible; }
+  .frhsp .frhexp { stroke: var(--cc-muted); stroke-width: 1; stroke-dasharray: 1.5 2.5; opacity: .7; }
+  .frhsp .frhln { stroke: var(--cc-teal); stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+  .frhsp .frhdot { fill: var(--cc-teal); }
+  .frhsp.warn .frhln { stroke: #c98a1b; } .frhsp.warn .frhdot { fill: #c98a1b; }
+  :root.night .frhsp.warn .frhln { stroke: var(--cc-gold); } :root.night .frhsp.warn .frhdot { fill: var(--cc-gold); }
+  .frhsp .frhdot.part { fill: var(--cc-panel, #fff); stroke: var(--cc-teal); stroke-width: 1.2; }
+  .frhnone { color: var(--cc-muted); font-size: 12px; line-height: 28px; }
+  .frhdet { padding: 2px 0 12px; }
+  .frhdh { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 2px 0 6px; }
+  .frhdt { font-size: 12px; font-weight: 700; color: var(--cc-ink); letter-spacing: .02em; }
+  .frhdays button { min-width: 40px; }
+  .frhef { position: relative; }
+  .frhy { position: absolute; left: 0; top: 0; width: 40px; height: 120px; pointer-events: none; }
+  .frhy span { position: absolute; right: 6px; transform: translateY(-50%); font-size: 10px; color: var(--cc-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .frhplot { margin-left: 44px; position: relative; min-width: 0; }
+  .frhefs { display: block; width: 100%; height: 120px; }
+  .frhband { fill: var(--cc-teal); opacity: .12; }
+  .frhzero { stroke: var(--cc-muted); stroke-width: 1; stroke-dasharray: 2 3; opacity: .7; }
+  .frhbar.in { fill: var(--cc-teal); } .frhbar.lo { fill: var(--cc-navy); } .frhbar.hi { fill: #c98a1b; }
+  :root.night .frhbar.hi { fill: var(--cc-gold); }
+  .frhbar.part { opacity: .45; }
+  .frhmk { stroke-width: 1; stroke-dasharray: 3 3; }
+  .frhmk.defrost { stroke: var(--sky, #3d8fd1); opacity: .9; } .frhmk.setting { stroke: var(--cc-muted); opacity: .6; }
+  .frhax { position: relative; height: 14px; margin-top: 3px; }
+  .frhax span { position: absolute; transform: translateX(-50%); font-size: 10px; color: var(--cc-muted); white-space: nowrap; }
+  .frhax span:last-child { transform: translateX(-85%); }
+  .frhkey { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 10.5px; color: var(--cc-muted); margin: 6px 0 8px; }
+  .frhkey i.bx { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+  .frhkey i.bx.in { background: var(--cc-teal); } .frhkey i.bx.hi { background: #c98a1b; }
+  :root.night .frhkey i.bx.hi { background: var(--cc-gold); }
+  .frhkey i.mk { display: inline-block; width: 0; height: 10px; border-left: 1.5px dashed; vertical-align: -1px; margin-right: 4px; }
+  .frhkey i.mk.defrost { border-color: var(--sky, #3d8fd1); } .frhkey i.mk.setting { border-color: var(--cc-muted); }
+  .frhkv { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; font-size: 12px; }
+  @media (min-width: 760px) { .frhkv { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 18px; } }
+  .frhkv > div { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid var(--cc-grid); padding-top: 4px; }
+  .frhkv span { color: var(--cc-muted); white-space: nowrap; } .frhkv b { color: var(--cc-ink); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+  .frhnodata { padding: 8px 0; font-size: 12px; }
+  /* Daily duty vs expected line chart (Dec 21, 2026) */
+  .frhls { height: 140px; }
+  .frhly { height: 140px; }
+  .frhlwrap { position: relative; }
+  .frhlband { fill: var(--cc-teal); opacity: .12; stroke: none; }
+  .frhlgrid { stroke: var(--cc-grid); stroke-width: 1; }
+  .frhlexp { stroke: var(--cc-muted); stroke-width: 1.4; stroke-dasharray: 4 3; opacity: .85; stroke-linejoin: round; }
+  .frhlact { stroke: var(--cc-teal); stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+  .frhldot { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--cc-teal); transform: translate(-50%, -50%); box-sizing: border-box; }
+  .frhldot.hi { background: #c98a1b; } .frhldot.vhi { background: var(--cc-rust); }
+  :root.night .frhldot.hi { background: var(--cc-gold); }
+  .frhldot.part { background: var(--cc-panel, #fff); border: 1.5px solid var(--cc-teal); width: 7px; height: 7px; }
+  .frhldot.part.hi { border-color: #c98a1b; } .frhldot.part.vhi { border-color: var(--cc-rust); }
+  :root.night .frhldot.part.hi { border-color: var(--cc-gold); }
+  .frhlmkls { position: relative; height: 13px; margin-bottom: 1px; }
+  .frhlmkl { position: absolute; top: 0; transform: translateX(-50%); font-size: 9.5px; color: var(--cc-muted); white-space: nowrap; line-height: 1.2; }
+  .frhlmkl.defrost { color: var(--sky, #3d8fd1); font-weight: 700; }
+  .frhkey i.ln { display: inline-block; width: 16px; height: 0; margin-right: 4px; vertical-align: 3px; }
+  .frhkey i.ln.act { border-top: 1.8px solid var(--cc-teal); }
+  .frhkey i.ln.exp { border-top: 1.5px dashed var(--cc-muted); }
+  .frhkey i.bd { display: inline-block; width: 14px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; background: var(--cc-teal); opacity: .18; }
+  .frhkey i.dt { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; vertical-align: 0; box-sizing: border-box; }
+  .frhkey i.dt.hi { background: #c98a1b; } .frhkey i.dt.vhi { background: var(--cc-rust); }
+  :root.night .frhkey i.dt.hi { background: var(--cc-gold); }
+  .frhkey i.dt.part { background: var(--cc-panel, #fff); border: 1.5px solid var(--cc-muted); }
+  .frhfoot { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--cc-grid); font-size: 11px; color: var(--cc-muted); }
+  .frhfoot .runhint { margin: 0; font-weight: 600; }
+
+/* =====================================================================
+   Unified UI Standardization & Typography Layer (Dec 22, 2026)
+   Single design-token layer across all tabs; readable iPad & phone sizes;
+   consistent card shells, headers, (i) buttons, and rounded line icons.
+   ===================================================================== */
+:root {
+  --ui-card-radius: 14px;
+  --ui-card-pad: 14px 16px 13px;
+  --ui-card-title: 12.5px;
+  --ui-label: 12.5px;
+  --ui-note: 13px;
+  --ui-tab-label: 11.5px;
+  --ui-icon-size: 18px;
+}
+.card, .tile {
+  border-radius: var(--ui-card-radius);
+  padding: var(--ui-card-pad);
+}
+.ch {
+  gap: 8px;
+  align-items: center;
+}
+.ch h2 {
+  font-size: var(--ui-card-title);
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+}
+.ch .ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+.ch .ic svg {
+  width: var(--ui-icon-size);
+  height: var(--ui-icon-size);
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Comfortable, readable minimum text sizes across all tabs (never tiny on iPad/phone) */
+.note { font-size: var(--ui-note); line-height: 1.4; }
+.lab { font-size: var(--ui-label); }
+.pwhead.pwcompact .pwtile .ch h2 { font-size: 11.5px; letter-spacing: .5px; }
+.engcard .kv .k { font-size: 12px; letter-spacing: .5px; }
+.dnh, .pwfoot, .sbest, .ghkind, .avlegend, .avzoomlab, .avrefit, .alsub, .elehd, .frhfoot { font-size: 12px !important; }
+.avread.avfour .avbig .lab,
+.avread.avfour.avfive .avbig .lab,
+.avread.avfour.avfive.avfourb .avbig .lab,
+.avread.avfour.avfive.avscope .avbig .lab { font-size: 11.5px !important; letter-spacing: .25px; }
+.avread.avfour .avbig .val .u { font-size: 12px !important; }
+nav.tabs a span { font-size: var(--ui-tab-label); font-weight: 600; }
+nav.tabs a svg { width: 20px; height: 20px; stroke-width: 1.85; }
+/* Consistent, touch-friendly (i) info button across all tabs */
+.infobtn {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+  /* NoForeignLand info under each AIS list row (Anchor tab AIS list) */
+  .aislistnfl { grid-column: 1 / -1; font-size: var(--ui-note, 13px); line-height: 1.4; color: var(--ink); margin-top: 3px; padding-top: 3px; border-top: 1px dashed var(--line, rgba(0,0,0,.12)); overflow-wrap: anywhere; }
+  .aislistnfl .aisnfllink { color: var(--ink); font-weight: 650; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; padding: 2px 0; }
+  :root.night .aislistnfl .aisnfllink { color: #e9a08c; }
+
+/* ---------- Owners tab: Share read-only app + Guest Starlink Wi-Fi QR + Public visitors (Dec 22, 2026) ---------- */
+.detail-cols > .pvsharecard, .detail-cols > .pvcard { -webkit-column-span: all; column-span: all; }
+.pvsharecard, .pvcard { font-size: var(--ui-note, 13px); }
+.pvurlrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; margin-top: 4px; }
+.pvurl { flex: 1 1 260px; min-width: 0; font: inherit; font-size: 15px; font-weight: 600; padding: 10px; border: 1px solid var(--stroke); border-radius: 10px; background: var(--card-solid); color: var(--ink); }
+.wbtn.pvcpy { flex: 0 0 auto; margin-top: 0; font-size: 16px; padding: 10px 18px; min-height: 44px; }
+.pvtagrow { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-top: 12px; }
+.pvtaglab { font-size: var(--ui-note, 13px); font-weight: 700; color: var(--muted); }
+.pvref { flex: 1 1 200px; min-width: 0; font: inherit; font-size: 16px; padding: 9px 10px; border: 1px solid var(--stroke); border-radius: 10px; background: var(--card-solid); color: var(--ink); }
+.pvqrs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.pvqr { text-align: center; min-width: 0; }
+.pvqrh { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+.pvqrbox { display: inline-block; background: #ffffff !important; padding: 10px; border-radius: 12px; border: 1px solid rgba(0,0,0,.12); line-height: 0; }
+.pvqrimg { display: block; width: 210px; height: 210px; max-width: 100%; background: #ffffff !important; image-rendering: pixelated; image-rendering: crisp-edges; }
+:root.night .pvqrimg, :root.night .pvqrbox { background: #ffffff !important; filter: none !important; }
+.pvqrs_ { margin-top: 6px; font-size: var(--ui-note, 13px); }
+.pvsum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 4px 0 10px; }
+.pvsumc { text-align: center; padding: 8px 4px; border-radius: 12px; background: var(--track); border: 1px solid var(--cc-grid, var(--stroke)); }
+.pvsumh { font-size: var(--ui-label, 12.5px); font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+.pvsumv { font-size: 28px; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.pvsuml, .pvsums { font-size: var(--ui-note, 13px); color: var(--muted); }
+.pvsums { font-weight: 600; }
+.pvresh { font-size: 15px; font-weight: 800; margin: 6px 0 2px; }
+.pvrow { padding: 8px 0; border-bottom: 1px solid var(--stroke); }
+.pvrow:last-child { border-bottom: 0; }
+.pvrowtop { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-size: 15px; }
+.pvtime { margin-left: auto; font-size: var(--ui-note, 13px); color: var(--muted); font-variant-numeric: tabular-nums; }
+.pvrowsub { margin-top: 2px; }
+.pvrow.pvbot { opacity: .8; }
+.pill.pvrefpill { background: var(--cc-navy, #1b4a62); color: #fff; }
+:root.night .pill.pvrefpill { background: #5a2a20; color: #f2c2b2; }
+.pvtabs { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.pvtab { font-size: var(--ui-label, 12.5px); font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--stroke); }
+.pvfoot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+.wbtn.pvrefresh { font-size: 14px; padding: 7px 14px; }
+.pvempty { padding: 6px 0; }
+.pvreshrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 6px 0 2px; }
+.pvreshrow .pvresh { margin: 0; }
+.wbtn.pvbottoggle { font-size: 14px; padding: 8px 14px; min-height: 40px; margin-top: 0; border-radius: 999px; }
+.wbtn.pvbottoggle[aria-pressed="true"] { background: var(--cc-navy, #1b4a62); color: #fff; }
+@media (max-width: 560px) {
+  .pvqrs { grid-template-columns: 1fr; }
+  .pvqrimg { width: 220px; height: 220px; }
+  .wbtn.pvcpy { flex: 1 1 100%; }
+}
+
+/* AT-287: Home Wind card Speed / Gust / Direction tiles follow the
+   Weather tab "Wind, past and forecast" tiles: the status pill / note sits inline to the RIGHT of the big
+   value, bottom-aligned, instead of underneath it. On phones (under 768 px) each tile becomes a full-width
+   row: icon + label left, value + note to the right, values aligned in one column (subgrid). Scoped to
+   #home .windhero.w3 so no other page changes. Labels and notes kept at >= 12.5 px. */
+#home .windhero.w3 .w3krow { display: flex; align-items: flex-end; justify-content: flex-start; gap: 6px; min-width: 0; }
+#home .windhero.w3 .w3krow .w3kv { flex: 0 0 auto; }
+#home .windhero.w3 .w3krow .w3ks { margin-top: 0; min-height: 0; flex: 0 1 auto; min-width: 0; align-items: flex-end; padding-bottom: 3px; }
+#home .windhero.w3 .w3krow .w3sub { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.15; font-size: 13px; }
+#home .windhero.w3 .w3krow .w3bf { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.15; padding: 2px 8px; font-size: 13px; }
+#home .windhero.w3 .w3kl { font-size: 12.5px; }
+@media (min-width: 700px) {
+  #home .windhero.w3 .w3krow { gap: 8px; }
+}
+@media (max-width: 767px) {
+  #home .windhero.w3 .w3kpis { grid-template-columns: minmax(0, 1fr) max-content minmax(0, max-content); column-gap: 0; gap: 6px 0; }
+  #home .windhero.w3 .w3kpi { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: center; column-gap: 10px; padding: 8px 12px; }
+  #home .windhero.w3 .w3kpi .w3kh { margin-bottom: 0; gap: 5px; }
+  #home .windhero.w3 .w3kpi .w3krow { display: contents; }
+  #home .windhero.w3 .w3kpi .w3kv { justify-self: start; margin-right: 6px; font-size: 26px; }
+  #home .windhero.w3 .w3kpi .w3kv .u { font-size: 12.5px; }
+  #home .windhero.w3 .w3kpi .w3ks { justify-self: start; align-self: end; padding-bottom: 3px; }
+  #home .windhero.w3 .w3krow .w3sub, #home .windhero.w3 .w3krow .w3bf { font-size: 13px; }
+  #home .windhero.w3 .w3krow .w3bf { padding: 2px 8px; }
+}
+/* Phones 375-414 px: keep DIRECTION whole at the 12.5 px label size by trimming the value, badge and pill padding a little. */
+@media (max-width: 414px) {
+  #home .windhero.w3 .w3kpi { padding-left: 10px; padding-right: 10px; column-gap: 8px; }
+  #home .windhero.w3 .w3kpi .w3kh { gap: 4px; }
+  #home .windhero.w3 .w3badge { width: 20px; height: 20px; }
+  #home .windhero.w3 .w3kl { letter-spacing: .3px; }
+  #home .windhero.w3 .w3kpi .w3kv { font-size: 24px; margin-right: 6px; }
+  #home .windhero.w3 .w3krow .w3bf { padding: 2px 6px; }
+}
+@media (max-width: 360px) {
+  #home .windhero.w3 .w3kpi { column-gap: 6px; padding-left: 6px; padding-right: 6px; }
+  #home .windhero.w3 .w3kpi .w3kh { gap: 3px; }
+  #home .windhero.w3 .w3kpi .w3kv { margin-right: 5px; font-size: 23px; }
+}
+
+/* AT-304 (Dec 24, 2026): Home tab Sea temperature card, ocean-teal tint, 24 h sparkline. */
+:root { --sea: #0e8c98; --sea-ink: #0b6f7a; --sea-tint: rgba(14,140,152,.13); --sea-tint2: rgba(47,127,209,.05); --sea-line: rgba(14,140,152,.24); }
+@media (prefers-color-scheme: dark) { :root { --sea: #3fc6cf; --sea-ink: #6fd8df; --sea-tint: rgba(63,198,207,.14); --sea-tint2: rgba(90,163,238,.05); --sea-line: rgba(63,198,207,.26); } }
+:root.night { --sea: #d9705a; --sea-ink: #e9a08c; --sea-tint: rgba(217,112,90,.13); --sea-tint2: rgba(217,112,90,.03); --sea-line: rgba(217,112,90,.26); }
+.card.seacard { background: linear-gradient(160deg, var(--sea-tint) 0%, var(--sea-tint2) 45%, transparent 100%), var(--card); border-color: var(--sea-line); position: relative; overflow: hidden; }
+.seacard .ch .ic { color: var(--sea); }
+.seacard .searow { display: flex; align-items: center; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap; }
+.seacard .seabig { font-size: 42px; font-weight: 800; line-height: 1; letter-spacing: -1px; color: var(--sea-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.seacard .seabig .u { font-size: 17px; font-weight: 700; margin-left: 3px; color: var(--muted); letter-spacing: 0; }
+.seacard .seapills { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.seacard .seapill { display: inline-flex; align-items: baseline; gap: 4px; font-size: 14px; font-weight: 700; padding: 5px 11px; border-radius: 999px; background: color-mix(in srgb, var(--sea) 12%, transparent); color: var(--ink); border: 1px solid var(--sea-line); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.seacard .seapill .seapk { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.seacard .seapill .seaarr { color: var(--sea); font-size: 12px; }
+.seacard .seachart { position: relative; margin-top: 10px; }
+.seacard .seaspark { display: block; width: 100%; height: 118px; overflow: visible; }
+.seacard .seadot { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: var(--sea); border: 2px solid var(--card-solid); transform: translate(-50%, -50%); box-sizing: content-box; }
+.seacard .seadot.now { width: 11px; height: 11px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--sea) 22%, transparent); }
+.seacard .sealab { position: absolute; font-size: 12.5px; font-weight: 700; color: var(--sea-ink); white-space: nowrap; transform: translate(-50%, 0); font-variant-numeric: tabular-nums; line-height: 1; }
+.seacard .sealab.above { transform: translate(-50%, -100%); margin-top: -7px; }
+.seacard .sealab.below { margin-top: 8px; }
+.seacard .sealab.edgeL { transform: translate(0, 0); margin-left: -2px; }
+.seacard .sealab.edgeL.above { transform: translate(0, -100%); }
+.seacard .sealab.edgeR { transform: translate(-100%, 0); margin-left: 2px; }
+.seacard .sealab.edgeR.above { transform: translate(-100%, -100%); }
+.seacard .seaaxis { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+@media (max-width: 420px) { .seacard .seabig { font-size: 38px; } }
+
+/* AT-304 (Dec 24, 2026): "Sea and cabin" card between Refrigeration and Water and fuel: Sea / Inside / Humidity tiles.
+   The owner, Dec 24 2:0x PM: tiles only by default; tap a tile to open its 24 h graph below the tiles. */
+.seacard .envgrid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1.15fr); gap: 8px; }
+.seacard button.envcell { -webkit-appearance: none; appearance: none; font: inherit; color: inherit; text-align: left; margin: 0; min-width: 0; overflow: hidden; padding: 10px 12px 9px; border-radius: 12px; background: color-mix(in srgb, var(--sea) 7%, transparent); border: 1px solid color-mix(in srgb, var(--sea) 16%, transparent); display: flex; flex-direction: column; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: box-shadow .15s ease, border-color .15s ease; }
+.seacard button.envcell.sea { background: color-mix(in srgb, var(--sea) 13%, transparent); border-color: var(--sea-line); }
+.seacard button.envcell.open { border-color: var(--sea); box-shadow: 0 0 0 2px color-mix(in srgb, var(--sea) 45%, transparent); }
+.seacard button.envcell:focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; }
+.seacard .envlab { display: flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; line-height: 1.2; }
+.seacard .envico { display: inline-grid; place-items: center; width: 16px; height: 16px; color: var(--sea); flex: none; }
+.seacard .envico svg { width: 16px; height: 16px; }
+.seacard .envval { display: block; font-size: 40px; font-weight: 800; line-height: 1.05; letter-spacing: -1px; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; margin-top: 4px; }
+.seacard .envcell.sea .envval { color: var(--sea-ink); }
+.seacard .envval .u { font-size: 17px; font-weight: 700; margin-left: 2px; color: var(--muted); letter-spacing: 0; }
+.seacard .envsub { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-top: auto; padding-top: 4px; min-height: 1.3em; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.seacard .envsub .envk { font-weight: 700; color: var(--sea-ink); }
+.seacard .envsub .envsep { margin: 0 5px; color: var(--faint); }
+.seacard .envsub .envarr { color: var(--sea); font-size: 11px; }
+.seacard .envtrend { white-space: nowrap; }
+.seacard .seachart { margin-top: 12px; }
+.seacard .seacap { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.seacard .seacap .seanow { margin-left: auto; color: var(--sea-ink); font-variant-numeric: tabular-nums; }
+.seacard .seacapdot { width: 14px; height: 3px; border-radius: 2px; background: var(--sea); display: inline-block; }
+.seacard .seaplot { position: relative; margin-top: 4px; }
+.seacard .seay { position: absolute; left: 4px; transform: translateY(-50%); font-size: 12px; font-weight: 700; color: var(--muted); background: color-mix(in srgb, var(--card-solid) 78%, transparent); padding: 1px 4px; border-radius: 5px; line-height: 1.1; pointer-events: none; font-variant-numeric: tabular-nums; }
+.seacard .seay.hi { transform: translateY(-100%); margin-top: -3px; }
+.seacard .seay.lo { transform: translateY(0); margin-top: 3px; }
+@media (max-width: 520px) {
+  .seacard .envgrid { gap: 6px; }
+  .seacard button.envcell { padding: 8px 7px 7px; }
+  .seacard .envlab { font-size: 12.5px; gap: 4px; }
+  .seacard .envval { font-size: 30px; letter-spacing: -.5px; }
+  .seacard .envval .u { font-size: 14px; }
+  .seacard .envsub { font-size: 12.5px; }
+  .seacard .envtrend { display: block; }
+  .seacard .envtrend .envsep { display: none; }
+  .seacard .envsub .envk { display: none; }
+}
+@media (max-width: 374px) {
+  .seacard .envval { font-size: 27px; }
+  .seacard .envlab { font-size: 12px; }
+  .seacard .envico { display: none; }
+}
+.seacard .seadot.hi, .seacard .seadot.lo { width: 7px; height: 7px; background: var(--card-solid); border: 2px solid var(--sea); }
+.seacard .seanote { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
+  /* Dec 25, 2026: fridge compressor jumpered on terminals C & T (100% duty). While jumpered the "C and T Jumpered" tile is the only
+     info in the Fridge card body (below FRIDGE and the temperature), sized to sit inside the original compact tile height. */
+  #fridgep .frrow > .card.frcompact .frbody .frthermo.frjump { grid-column: 1 / -1; grid-row: 2; justify-self: center; align-self: center; align-items: center; max-width: 100%; }
+  .frjumpbox { box-sizing: border-box; border: 2px solid #e0a020; background: rgba(224, 160, 32, .12); border-radius: 10px; padding: 7px 12px; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; max-width: 100%; }
+  .frjumpline { font-size: 18px; font-weight: 800; line-height: 1.2; color: var(--cc-ink, inherit); }
+  .frjumpsub { font-size: 13px; font-weight: 600; line-height: 1.2; color: var(--cc-muted, inherit); white-space: nowrap; }
+  :root.night .frjumpbox { border-color: #c9604a; background: rgba(201, 96, 74, .14); }
+  @media (min-width: 760px) and (max-width: 1199px) {
+    .frjumpline { font-size: 20px; }
+    .frjumpsub { font-size: 14px; }
+  }
+  @media (max-width: 759px) {
+    .frjumpbox { padding: 6px 6px; }
+    .frjumpline { font-size: 15px; }
+    .frjumpsub { font-size: 11.5px; }
+  }
+  @media (max-width: 389px) {
+    .frjumpline { font-size: 13.5px; }
+    .frjumpsub { font-size: 11px; }
+  }
+  .frsetopt.frjumpopt { grid-column: 1 / -1; flex-direction: row; justify-content: center; gap: 10px; padding: 10px 8px; min-height: 44px; }
+  .frsetopt.frjumpopt .frjumpbadge { font-size: 15px; font-weight: 800; letter-spacing: .3px; line-height: 1.2; color: #3a2a00; background: #f2b632; border-radius: 999px; padding: 2px 10px; }
+  :root.night .frsetopt.frjumpopt .frjumpbadge { background: #d98a6a; color: #2a0e08; }
+  .frsetopt.frjumpopt .frjumpoptsub { font-size: 15px; font-weight: 700; }
+  .frsetopt.frjumpopt.sel { border-color: #e0a020; background: rgba(224, 160, 32, .16); box-shadow: 0 0 0 1px #e0a020 inset; }
+
+  /* Dec 25, 2026: most current duty cycle - live state and short window under the duty % on the three Refrigeration tiles */
+  #fridgep .frrow .frdutyc .frdcn { font-size: 13px; line-height: 1.25; font-weight: 650; color: var(--cc-ink); white-space: nowrap; }
+  @media (max-width: 1199px) { #fridgep .frrow .frdutyc .frdcn { font-size: 15px; } }
+  @media (max-width: 759px) { #fridgep .frrow .frdutyc .frdcn { font-size: 16px; line-height: 1.2; white-space: normal; } }
+  @media (max-width: 389px) { #fridgep .frrow .frdutyc .frdcn { font-size: 14px; } }
+  @media (max-width: 344px) { #fridgep .frrow .frdutyc .frdcn { font-size: 13px; } }
+  #fridgep .frrow > .card.frcompact:first-child .frbody > .frdutyc .frdcn { white-space: normal; max-width: 100%; min-width: 0; overflow-wrap: break-word; }
+  /* Dec 25, 2026: keep the Expected line inside its own narrow phone tile (it was spilling left over the neighbour tile) */
+  @media (max-width: 759px) {
+    #fridgep .frrow .frdutyc { max-width: 100%; min-width: 0; box-sizing: border-box; }
+    #fridgep .frrow .frdutyc .frdu, #fridgep .frrow .frdutyc .frdu .frnw { white-space: normal !important; max-width: 100%; }
+    #fridgep .frrow .frdutyc .frdcn { max-width: 100%; text-align: right; }
+  }
+
+
+  /* Dec 25, 2026: compact duty block. The state/window subline is gone. On phones (600 px and under) the block is three
+     single lines: "Duty 100%", "Exp 92%", and the status. Wider screens keep "Duty cycle 100%" and "Expected 92%" on one line each. */
+  #fridgep .frrow .frdutyc .frdlshort, #fridgep .frrow .frdutyc .frexshort { display: none; }
+  @media (max-width: 600px) {
+    #fridgep .frrow .frdutyc .frdlfull, #fridgep .frrow .frdutyc .frexfull { display: none; }
+    #fridgep .frrow .frdutyc .frdlshort, #fridgep .frrow .frdutyc .frexshort { display: inline; }
+    #fridgep .frrow .frdutyc .frdm { flex-direction: row; align-items: baseline; justify-content: flex-end; gap: 0.3em; white-space: nowrap; }
+    #fridgep .frrow .frdutyc .frdm .frdl, #fridgep .frrow .frdutyc .frdm b { display: inline; }
+    #fridgep .frrow .frdutyc .frdm b { font-size: inherit; line-height: inherit; }
+    #fridgep .frrow .frdutyc .frdu, #fridgep .frrow .frdutyc .frdu .frnw, #fridgep .frrow .frdutyc .frds { white-space: nowrap !important; }
+  }
+  @media (min-width: 601px) {
+    #fridgep .frrow .frdutyc .frdm, #fridgep .frrow .frdutyc .frdu, #fridgep .frrow .frdutyc .frdu .frnw, #fridgep .frrow .frdutyc .frds { white-space: nowrap; }
+  }
+
+
+  /* Dec 28, 2026: expandable Day and Night consumption tiles on the Power battery card */
+  #power .pwhouse .dncols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  #power .pwhouse button.dntoggle { -webkit-appearance: none; appearance: none; font: inherit; color: inherit; text-align: left; margin: 0; min-width: 0; width: 100%; box-sizing: border-box; background: transparent; border: 1px solid var(--cc-spine); display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  #power .pwhouse button.dntoggle > span { display: block; }
+  #power .pwhouse button.dntoggle > .dnfoot { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+  #power .pwhouse button.dntoggle .dnchev { color: var(--cc-navy); font-size: 15px; line-height: 1; flex: none; }
+  #power .pwhouse button.dntoggle.open { border-color: var(--cc-teal); box-shadow: 0 0 0 1px var(--cc-teal); background: color-mix(in srgb, var(--cc-teal) 9%, transparent); }
+  #power .pwhouse button.dntoggle:focus-visible { outline: 2px solid var(--cc-navy); outline-offset: 2px; }
+  #power .pwhouse .dndetail { margin-top: 8px; padding: 12px; border: 1px solid var(--cc-teal); border-radius: 10px; background: var(--card-solid); color: var(--cc-ink); font-size: 16px; line-height: 1.4; overflow-wrap: break-word; }
+  #power .pwhouse .dndtitle { font-size: 17px; font-weight: 800; color: var(--cc-navy); padding-bottom: 8px; }
+  #power .pwhouse .dndtitle { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  #power .pwhouse .dndinfobtn { flex: 0 0 auto; position: static; margin: 0; box-sizing: border-box; }
+  #power .pwhouse .dndinfo { margin-bottom: 8px; font-size: 16px; line-height: 1.4; color: var(--cc-ink); }
+  #power .pwhouse .dndinfo[hidden] { display: none; }
+  #power .pwhouse .dndrow { padding: 9px 0; border-top: 1px solid var(--cc-grid); }
+  #power .pwhouse .dndlabel { font-size: 15px; font-weight: 700; color: var(--cc-navy); }
+  #power .pwhouse .dndvalue { font-size: 16px; color: var(--cc-ink); margin-top: 2px; }
+  #power .pwhouse .dndvalue strong { font-size: 19px; }
+  #power .pwhouse .dndextra, #power .pwhouse .dndnote { font-size: 15px; line-height: 1.4; color: var(--cc-ink); margin-top: 3px; }
+  #power .pwhouse .dndtotal { border-top: 1px solid var(--cc-grid); padding-top: 10px; font-size: 16px; font-weight: 700; color: var(--cc-navy); }
+  #power .pwhouse .dndnote { margin-top: 8px; }
+  #power .pwhouse .dnnw { white-space: nowrap; }
+  #power .pwhouse .pwrbd { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--cc-grid); }
+  #power .pwhouse .pwrbdperiod { font-size: 16px; line-height: 1.35; color: var(--cc-ink); font-weight: 700; }
+  #power .pwhouse .pwrbdwin { font-size: 18px; font-weight: 800; color: var(--cc-navy); margin: 8px 0 10px; }
+  #power .pwhouse .pwrbdrow { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: center; }
+  #power .pwhouse .pwrbddnutwrap { flex: 0 0 184px; }
+  #power .pwhouse .pwrbddnut { width: 184px; height: 184px; display: block; }
+  #power .pwhouse .pwrbdmid { font-size: 28px; font-weight: 800; fill: var(--cc-navy); }
+  #power .pwhouse .pwrbdmidu { font-size: 14px; font-weight: 700; fill: var(--cc-muted); }
+  #power .pwhouse .pwrbdlist { flex: 1 1 220px; min-width: 0; }
+  #power .pwhouse .pwrbditem { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto auto; gap: 8px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--cc-grid); font-size: 16px; line-height: 1.3; }
+  #power .pwhouse .pwrbditem:first-child { border-top: 0; }
+  #power .pwhouse .pwrbdsw { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  #power .pwhouse .pwrbdname { color: var(--cc-ink); font-weight: 700; }
+  #power .pwhouse .pwrbdah, #power .pwhouse .pwrbdpct { color: var(--cc-navy); font-weight: 800; white-space: nowrap; }
+  #power .pwhouse .pwrbdtot { border-top: 1px solid var(--cc-spine); margin-top: 2px; }
+  #power .pwhouse .pwrbdwh { margin-top: 10px; font-size: 15px; line-height: 1.4; color: var(--cc-ink); }
+  :root.night #power .pwhouse .pwrbdwin, :root.night #power .pwhouse .pwrbdah, :root.night #power .pwhouse .pwrbdpct { color: var(--ink); }
+  :root.night #power .pwhouse .pwrbdmid { fill: var(--ink); }
+  @media (max-width: 420px) {
+    #power .pwhouse .pwrbdrow { justify-content: center; }
+    #power .pwhouse .pwrbdlist { flex-basis: 100%; }
+  }
+
+/* Power tab battery chart history toggle: "Last 4 Days" / "Last 30 Days" in the card header. */
+#power .pwhouse > .ch .batthistseg { margin-left: auto; flex: none; }
+#power .pwhouse > .ch h2 { flex: 0 1 auto; }
+#power .pwhouse .batthistseg button { padding: 4px 8px; font-size: 11.5px; white-space: nowrap; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+#power .pwhouse .batthistseg button:focus-visible { outline: 2px solid var(--cc-navy); outline-offset: 1px; }
+:root.night #power .pwhouse .batthistseg button { color: var(--cc-muted); }
+:root.night #power .pwhouse .batthistseg button.sel { color: #f2c2b2; }
+@media (max-width: 380px) { #power .pwhouse .batthistseg button { padding: 4px 6px; font-size: 11px; } }
+
+/* Owner alert limits and logbook (Dec 30, 2026). Large type for iPhone and iPad. */
+.algrid { display: grid; gap: 10px; }
+.alrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.allab { font-size: 16px; font-weight: 650; color: var(--ink); flex: 1; }
+.alin { display: flex; align-items: center; gap: 6px; flex: none; }
+.alinp { width: 5.6em; font-size: 18px; min-height: 44px; text-align: right; }
+.alu { font-size: 15px; color: var(--muted); min-width: 2.6em; }
+.alflags { display: grid; gap: 8px; margin-top: 12px; font-size: 16px; }
+.albtns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.albtns .wbtn { margin-top: 0; min-height: 44px; font-size: 16px; }
+.alhist { margin-top: 12px; }
+.lbnote { width: 100%; box-sizing: border-box; font: inherit; font-size: 18px; min-height: 88px; padding: 10px; border-radius: 10px; border: 1px solid var(--stroke); }
+.lblab { display: grid; gap: 6px; margin-top: 10px; font-size: 16px; font-weight: 650; }
+.lbent { border-top: 1px solid var(--stroke); padding: 12px 0 4px; }
+.lbwhen { font-size: 14px; color: var(--muted); }
+.lbnoteout { font-size: 18px; font-weight: 700; margin: 4px 0; }
+.lbstamp { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 15px; }
+.lbcheck { padding: 8px 0; border-bottom: 1px solid var(--stroke); }
+.lbchecks { margin-bottom: 12px; }
+
+/* three large Home anchor values on narrow screens. */
+@media (max-width: 700px) {
+  #home .anchbig { gap: 8px; align-items: stretch; }
+  #home .anchbig .abrow { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 4px; }
+  #home .anchbig .lab { font-size: 15px; padding-bottom: 0; white-space: normal; }
+  #home .anchbig .val { white-space: nowrap; }
+  #home .anchbig .val.md { font-size: clamp(28px, 8.2vw, 54px); letter-spacing: -0.02em; }
+  #home .anchbig .val .u { font-size: 0.43em; margin-left: 1px; letter-spacing: 0; }
+}
+
+/* four Home anchor values (distance, depth, rode, scope); labels under the numbers. */
+#home .anchbig.anch4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
+#home .anchbig.anch4 .abrow { flex-direction: column; align-items: flex-start; gap: 4px; }
+#home .anchbig.anch4 .lab { font-size: 15px; padding-bottom: 0; white-space: normal; }
+#home .anchbig.anch4 .val { white-space: nowrap; }
+#home .anchbig.anch4 .val.md { font-size: clamp(26px, 6.2vw, 60px); letter-spacing: -0.02em; }
+#home .anchbig.anch4 .val .u { font-size: 0.43em; margin-left: 1px; letter-spacing: 0; }

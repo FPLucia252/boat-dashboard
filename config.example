@@ -1,0 +1,17 @@
+{
+  "BOAT_NAME": "Boat dashboard",
+  "BOAT_APP_PORT": "8088",
+  "BOAT_LOCAL_URL": "",
+  "BOAT_TAILSCALE_URL": "",
+  "BOAT_PUBLIC_URL": "",
+  "BOAT_SSH_TARGET": "pi@boat-pi",
+  "BOAT_CERBO_HOST": "cerbo.local",
+  "BOAT_STARLINK_HOST": "starlink.local",
+  "BOAT_DEFAULT_LAT": "12.0",
+  "BOAT_DEFAULT_LON": "120.0",
+  "BOAT_DEFAULT_PLACE": "Example anchorage",
+  "BOAT_BLINK_EMAIL": "",
+  "BOAT_SSH_PROXY_COMMAND": "",
+  "BOAT_NFL_ID": "",
+  "BOAT_NFL_PAYLOAD_KEY": ""
+}

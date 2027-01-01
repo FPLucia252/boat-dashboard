@@ -1,0 +1,136 @@
+/* =====================================================================
+   Boat dashboard app - shared style foundation (Dec 16, 2026)
+   ---------------------------------------------------------------------
+   STATUS: present but NOT linked. index.html does not reference this file,
+   and server.py has no route for it, so it has no effect on any page.
+
+   Purpose: one common set of values for card heights, headline numbers,
+   muted secondary lines, labels, spacing and tile alignment, so later
+   passes can move pages onto shared classes instead of one-off rules.
+
+   Safety rules for this file:
+   - Every value is a custom property named --sf-*, a name no page uses.
+   - Every rule is scoped under .sf-scope (or is an .sf-* opt-in class),
+     and no page markup carries those classes. Nothing here touches
+     .card, .val, .lab, .note, .ch or any other existing selector.
+   - The values are what most pages already use (see STYLE-AUDIT.md),
+     not new targets. Sizes that the owner set on purpose for one page
+     are listed in the audit and are not overridden here.
+   ===================================================================== */
+
+:root {
+  /* Card shell (the shared .card rule, also reused by Weather .tile) */
+  --sf-card-radius: 14px;          /* --cc-radius */
+  --sf-card-pad: 14px 16px 12px;   /* top, sides, bottom */
+  --sf-card-gap: 12px;             /* space between stacked cards; --cc-gap */
+
+  /* Space between tiles that sit side by side in a row */
+  --sf-tile-gap: 8px;              /* most common row gap: 38 uses in index.html */
+  --sf-tile-gap-compact: 6px;      /* dense rows (Anchor columns, some phone rows) */
+
+  /* Page title */
+  --sf-page-title: 24px;           /* 28px on screens 760 px and wider */
+  --sf-page-title-wide: 28px;
+
+  /* Card titles (uppercase heading at the top of a card) */
+  --sf-card-title: 11.5px;
+  --sf-card-title-weight: 700;
+  --sf-card-title-spacing: 1.2px;
+
+  /* Headline numbers */
+  --sf-headline: 30px;             /* base .val */
+  --sf-headline-md: 25px;          /* .val.md, and the big key/value numbers on Water and Engines */
+  --sf-headline-sm: 21px;          /* .val.sm */
+  --sf-headline-feature: 34px;     /* conditions-card tiles: Home barometer/air temp, Starlink tiles */
+  --sf-headline-hero: 46px;        /* hero numbers: Power solar, Watermaker production */
+  --sf-headline-weight: 900;       /* conditions-card design language */
+  --sf-headline-line: 1.1;
+  --sf-unit: 15px;                 /* unit beside a .val headline */
+  --sf-unit-sm: 12px;              /* unit beside a feature headline (.cctunit) */
+
+  /* Labels (small caption above or beside a value) */
+  --sf-label: 12.5px;              /* .lab */
+  --sf-label-caps: 11px;           /* uppercase key labels on Water Last run and Engines */
+  --sf-label-caps-spacing: .6px;
+
+  /* Muted secondary lines */
+  --sf-secondary: 13px;            /* .note */
+  --sf-secondary-sm: 12px;         /* .note on Starlink, Engines due lines, Water notes */
+  --sf-asof: 11.5px;               /* "as of" / timestamp lines */
+
+  /* Rows of text (key / value lines) */
+  --sf-kv: 14.5px;
+  --sf-kv-compact: 13.5px;
+}
+
+/* ---------------------------------------------------------------------
+   Opt-in helpers. A page only gets these if its markup is wrapped in
+   .sf-scope and uses the .sf-* classes. No page does that today.
+   --------------------------------------------------------------------- */
+
+/* Card shell, matching the current .card */
+.sf-scope .sf-card {
+  border-radius: var(--sf-card-radius);
+  padding: var(--sf-card-pad);
+  margin-bottom: var(--sf-card-gap);
+}
+
+/* Stacked cards: 12 px apart */
+.sf-scope .sf-stack { display: grid; gap: var(--sf-card-gap); }
+
+/* Tiles side by side: 8 px apart, tops and bottoms aligned, equal heights */
+.sf-scope .sf-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sf-tile-gap);
+  align-items: stretch;
+  margin-bottom: var(--sf-card-gap);
+}
+.sf-scope .sf-row.sf-row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sf-scope .sf-row.sf-compact { gap: var(--sf-tile-gap-compact); }
+.sf-scope .sf-row > .sf-card,
+.sf-scope .sf-row > * { margin-bottom: 0; min-width: 0; }
+
+/* Make every tile in a row fill the row height (equal card heights) */
+.sf-scope .sf-equal > * { height: 100%; }
+
+/* Typography roles */
+.sf-scope .sf-page-title { font-size: var(--sf-page-title); font-weight: 700; }
+@media (min-width: 760px) { .sf-scope .sf-page-title { font-size: var(--sf-page-title-wide); } }
+
+.sf-scope .sf-card-title {
+  font-size: var(--sf-card-title);
+  font-weight: var(--sf-card-title-weight);
+  text-transform: uppercase;
+  letter-spacing: var(--sf-card-title-spacing);
+  color: var(--cc-muted, var(--muted));
+}
+
+.sf-scope .sf-headline {
+  font-size: var(--sf-headline);
+  font-weight: var(--sf-headline-weight);
+  line-height: var(--sf-headline-line);
+  letter-spacing: -.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--cc-navy, var(--navy));
+}
+.sf-scope .sf-headline.sf-md { font-size: var(--sf-headline-md); }
+.sf-scope .sf-headline.sf-sm { font-size: var(--sf-headline-sm); }
+.sf-scope .sf-headline.sf-feature { font-size: var(--sf-headline-feature); font-weight: 800; letter-spacing: -1px; line-height: 1.05; }
+.sf-scope .sf-headline.sf-hero { font-size: var(--sf-headline-hero); font-weight: 800; letter-spacing: -1px; line-height: 1; }
+.sf-scope .sf-unit { font-size: var(--sf-unit); font-weight: 400; color: var(--cc-muted, var(--muted)); margin-left: 3px; }
+.sf-scope .sf-unit.sf-sm { font-size: var(--sf-unit-sm); }
+
+.sf-scope .sf-label { font-size: var(--sf-label); color: var(--muted); }
+.sf-scope .sf-label.sf-caps {
+  font-size: var(--sf-label-caps);
+  font-weight: 700;
+  letter-spacing: var(--sf-label-caps-spacing);
+  text-transform: uppercase;
+  color: var(--cc-muted, var(--muted));
+}
+
+.sf-scope .sf-secondary { font-size: var(--sf-secondary); color: var(--ink); opacity: .85; margin-top: 2px; }
+.sf-scope .sf-secondary.sf-sm { font-size: var(--sf-secondary-sm); }
+.sf-scope .sf-asof { font-size: var(--sf-asof); color: var(--faint); margin-top: 9px; }
+
